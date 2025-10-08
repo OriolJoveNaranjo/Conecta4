@@ -9,5 +9,8 @@ package entities;
  * @author alber
  */
 public class Board {
+    public final int COL = 7;
+    public final int FILA = 6;
+    int[][] taulell = new int[6][7];
     
 }
