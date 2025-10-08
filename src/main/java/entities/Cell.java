@@ -8,6 +8,61 @@ package entities;
  *
  * @author alber
  */
+
+/**
+ * Representa una posición del tablero de Conecta4.
+ * Una celda puede estar vacía o contener una ficha de un jugador.
+ */
 public class Cell {
-    
+
+    /** Índice de la fila (0 = fila inferior) */
+    private final int row;
+
+    /** Índice de la columna (0 = columna izquierda) */
+    private final int column;
+
+    /** Ficha que ocupa esta celda, o null si está vacía */
+    private Move move;
+
+    /**
+     * Crea una nueva celda vacía en una posición específica.
+     * @param row índice de fila (0 es la inferior)
+     * @param column índice de columna (0 es la izquierda)
+     */
+    public Cell(int row, int column) {
+        this.row = row;
+        this.column = column;
+        this.move = null;
+    }
+
+    /** @return la fila de esta celda */
+    public int getRow() {
+        return row;
+    }
+
+    /** @return la columna de esta celda */
+    public int getColumn() {
+        return column;
+    }
+
+    /** @return la ficha contenida en la celda (null si está vacía) */
+    public Move getMove() {
+        return move;
+    }
+
+    /**
+     * Establece la ficha que ocupa la celda.
+     * @param move ficha a colocar (puede ser null para dejarla vacía)
+     */
+    public void setMove(Move move) {
+        this.move = move;
+    }
+
+    /**
+     * Indica si la celda está vacía.
+     * @return true si no hay ficha, false si está ocupada
+     */
+    public boolean isEmpty() {
+        return move == null;
+    }
 }
