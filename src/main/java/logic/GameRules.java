@@ -15,6 +15,22 @@ import entities.Player;
  *
  * @author alber
  */
+
 public class GameRules {
     
+    /**
+     * Verifica si se puede insertar una ficha en la columna indicada.
+     * @param board tablero actual
+     * @param column columna donde el jugador quiere insertar la ficha
+     * @return true si hay al menos una celda libre en esa columna
+     */
+    public boolean isValidMove(Board board, int column) {
+        // La columna debe estar dentro del rango válido
+        if (column < 0 || column >= Board.COLUMNS) {
+            return false;
+        }
+
+        // Si la celda superior (fila 5) de la columna está ocupada
+        return board.getCell(Board.ROWS - 1, column).isEmpty();
+    }
 }
