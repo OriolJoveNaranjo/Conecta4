@@ -6,7 +6,9 @@ package logic;
 
 
 import entities.Board;
+import entities.Cell;
 import entities.GameState;
+import entities.Move;
 import entities.Player;
 
 /**
@@ -32,5 +34,26 @@ public class GameRules {
 
         // Si la celda superior (fila 5) de la columna está ocupada
         return board.getCell(Board.ROWS - 1, column).isEmpty();
+    }
+    
+    /**
+    * Aplica un movimiento en el tablero.
+    * @param board tablero
+    * @param column columna donde se quiere colocar la ficha
+    * @param move objeto Move del jugador
+    */
+    public void applyMove(Board board, int column, Move move) {
+        if (!isValidMove(board, column)) {
+            throw new IllegalArgumentException("Columna inválida o llena");
+        }
+
+        // Busca la primera celda libre desde abajo hacia arriba
+        for (int row = 0; row < Board.ROWS; row++) {
+            Cell cell = board.getCell(row, column);
+            if (cell.isEmpty()) {
+                cell.setMove(move);
+                break;
+            }
+        }
     }
 }
