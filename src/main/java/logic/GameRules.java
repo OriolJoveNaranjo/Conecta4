@@ -41,7 +41,7 @@ public class GameRules {
     * Aplica un movimiento en el tablero.
     * @param board tablero
     * @param column columna donde se quiere colocar la ficha
-    * @param move objeto Move del jugador
+    * @param player
     */
     public static void applyMove(Board board, int column, Player player) {
         if (!isValidMove(board, column)) {
