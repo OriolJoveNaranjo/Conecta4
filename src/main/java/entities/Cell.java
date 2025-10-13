@@ -22,7 +22,7 @@ public class Cell {
     private final int column;
 
     /** Ficha que ocupa esta celda, o null si está vacía */
-    private Move move;
+    private Token token;
 
     /**
      * Crea una nueva celda vacía en una posición específica.
@@ -32,7 +32,7 @@ public class Cell {
     public Cell(int row, int column) {
         this.row = row;
         this.column = column;
-        this.move = null;
+        this.token = null;
     }
 
     /** @return la fila de esta celda */
@@ -46,16 +46,16 @@ public class Cell {
     }
 
     /** @return la ficha contenida en la celda (null si está vacía) */
-    public Move getMove() {
-        return move;
+    public Token getToken() {
+        return token;
     }
 
     /**
      * Establece la ficha que ocupa la celda.
-     * @param move ficha a colocar (puede ser null para dejarla vacía)
+     * @param token ficha a colocar (puede ser null para dejarla vacía)
      */
-    public void setMove(Move move) {
-        this.move = move;
+    public void setToken(Token token) {
+        this.token = token;
     }
 
     /**
@@ -63,6 +63,6 @@ public class Cell {
      * @return true si no hay ficha, false si está ocupada
      */
     public boolean isEmpty() {
-        return move == null;
+        return token == null;
     }
 }
