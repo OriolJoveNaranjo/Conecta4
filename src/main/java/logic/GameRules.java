@@ -10,6 +10,7 @@ import entities.Cell;
 import entities.GameState;
 import entities.Move;
 import entities.Player;
+import entities.Token;
 
 /**
  * Clase que contiene las reglas del juego Conecta4.
@@ -26,7 +27,7 @@ public class GameRules {
      * @param column columna donde el jugador quiere insertar la ficha
      * @return true si hay al menos una celda libre en esa columna
      */
-    public boolean isValidMove(Board board, int column) {
+    public static boolean isValidMove(Board board, int column) {
         // La columna debe estar dentro del rango válido
         if (column < 0 || column >= Board.COLUMNS) {
             return false;
@@ -42,17 +43,20 @@ public class GameRules {
     * @param column columna donde se quiere colocar la ficha
     * @param move objeto Move del jugador
     */
-    public void applyMove(Board board, int column, Move move) {
+    public static void applyMove(Board board, int column, Player player) {
         if (!isValidMove(board, column)) {
             throw new IllegalArgumentException("Columna inválida o llena");
         }
 
-        // Busca la primera celda libre desde abajo hacia arriba
+        // Crear la ficha del jugador
+        Token token = new Token(player);
+
+        // Buscar la primera celda libre desde abajo
         for (int row = 0; row < Board.ROWS; row++) {
             Cell cell = board.getCell(row, column);
             if (cell.isEmpty()) {
-                cell.setMove(move);
-                break;
+                cell.setToken(token); // colocamos la ficha
+                break; // solo colocamos una ficha por turno
             }
         }
     }
