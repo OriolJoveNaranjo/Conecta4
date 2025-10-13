@@ -4,6 +4,11 @@
  */
 package logic;
 
+
+import entities.Board;
+import entities.GameState;
+import entities.Player;
+
 /**
  *
  * @author alber
