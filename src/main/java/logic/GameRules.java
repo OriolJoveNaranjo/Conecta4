@@ -10,6 +10,8 @@ import entities.GameState;
 import entities.Player;
 
 /**
+ * Clase que contiene las reglas del juego Conecta4.
+ * No guarda estado, solo ofrece métodos estáticos para operar sobre GameState y Board.
  *
  * @author alber
  */
