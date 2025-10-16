@@ -2,13 +2,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package logic;
+package dam2.grup2.logic;
 
 
-import entities.Board;
-import entities.Cell;
-import entities.Player;
-import entities.Token;
+import dam2.grup2.entities.Board;
+import dam2.grup2.entities.Cell;
+import dam2.grup2.entities.Player;
+import dam2.grup2.entities.Token;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Clase que contiene las reglas del juego Conecta4.
@@ -144,6 +146,38 @@ public class GameRules {
             }
         }
         return true; // Todas las columnas están llenas
+    }
+
+    /**
+     * Genera una lista de columnas válidas donde se puede jugar.
+     * 
+     * @param board tablero actual
+     * @return lista de índices de columna disponibles
+     */
+    private List<Integer> getValidMoves(Board board) {
+        List<Integer> valid = new ArrayList<>();
+        for (int c = 0; c < Board.COLUMNS; c++) {
+            if (GameRules.isValidMove(board, c)) {
+                valid.add(c);
+            }
+        }
+        return valid;
+    }
+
+    /**
+     * Comprueba si el tablero está en un estado terminal:
+     * - Victoria de cualquier jugador.
+     * - Empate (tablero lleno).
+     *
+     * @param board tablero actual
+     * @param player1 jugador IA
+     * @param player2 jugador oponente
+     * @return true si el juego ha terminado
+     */
+    private boolean isTerminalState(Board board, Player player1, Player player2) {
+        Token t1 = new Token(player1);
+        Token t2 = new Token(player2);
+        return GameRules.checkWin(board, t1) || GameRules.checkWin(board, t2) || GameRules.isBoardFull(board);
     }
 }
 

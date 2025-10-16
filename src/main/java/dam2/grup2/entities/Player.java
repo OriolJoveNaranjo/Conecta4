@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package entities;
+package dam2.grup2.entities;
 
 /**
  *
@@ -20,6 +20,9 @@ public class Player {
 
     /** Símbolo que representa al jugador ('X' o 'O') */
     private final char symbol;
+    
+    /**Jugador oponente */
+    private Player opponent;    
 
     /**
      * Crea un nuevo jugador.
@@ -39,6 +42,22 @@ public class Player {
     /** @return el símbolo asociado al jugador */
     public char getSymbol() {
         return symbol;
+    }
+    
+     /**
+     * Asigna el oponente de este jugador.
+     * @param opponent
+     */
+    public void setOpponent(Player opponent) {
+        this.opponent = opponent;
+    }
+    
+     /**
+     * Devuelve el jugador oponente.
+     * @return el oponente 
+     */
+    public Player getOpponent() {
+        return opponent;
     }
 }
 
