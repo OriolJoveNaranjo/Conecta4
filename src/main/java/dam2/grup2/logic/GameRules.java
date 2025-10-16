@@ -2,13 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package logic;
+package dam2.grup2.logic;
 
 
-import entities.Board;
-import entities.Cell;
-import entities.Player;
-import entities.Token;
+import dam2.grup2.entities.Board;
+import dam2.grup2.entities.Cell;
+import dam2.grup2.entities.Player;
+import dam2.grup2.entities.Token;
 
 /**
  * Clase que contiene las reglas del juego Conecta4.

@@ -5,11 +5,12 @@
 *
 * Classe principal del joc
 */
-package com.mycompany.projecte1_equip3;
+package dam2.grup2.projecte1_equip2;
 
+import dam2.grup2.entities.Board;
 import entities.Board;
-import entities.Node;
-import logic.TreeBuilder;
+import dam2.grup2.entities.Node;
+import dam2.grup2.logic.TreeBuilder;
 
 /**
  *
