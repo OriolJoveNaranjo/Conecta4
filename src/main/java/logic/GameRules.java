@@ -130,4 +130,19 @@ public class GameRules {
        // Devolvemos true solo si la celda no está vacía y pertenece al jugador
        return t != null && t.getOwner().getSymbol() == owner;
    }
+   
+   /**
+     * Comprueba si el tablero está completamente lleno (empate).
+     *
+     * @param board tablero a comprobar
+     * @return true si no hay ninguna celda libre en la fila superior
+     */
+    public static boolean isBoardFull(Board board) {
+        for (int c = 0; c < Board.COLUMNS; c++) {
+            if (board.getCell(Board.ROWS - 1, c).isEmpty()) {
+                return false; // Al menos una columna tiene espacio
+            }
+        }
+        return true; // Todas las columnas están llenas
+    }
 }
