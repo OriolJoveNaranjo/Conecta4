@@ -9,75 +9,88 @@ package logic;
  * @author alber
  */
 
+
 import entities.Board;
 import entities.Move;
 import entities.Player;
+import entities.Token;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Classe que implementa l'algorisme Minimax per al joc Conecta 4.
+ * Clase que implementa el algoritmo Minimax para el juego Conecta 4.
+ * Utiliza las reglas definidas en GameRules y la heurística de Score.
+ *
+ * @author alber
  */
 public class Minimax {
 
-    private final GameRules rules;
     private final Score score;
 
-    public Minimax(GameRules rules, Score score) {
-        this.rules = rules;
-        this. score = score;
+    /**
+     * Constructor del algoritmo Minimax.
+     * @param score sistema de evaluación heurística del tablero.
+     */
+    public Minimax(Score score) {
+        this.score = score;
     }
 
     /**
-     * Retorna la millor jugada disponible per al jugador donat,
-     * utilitzant l'algorisme Minimax amb profunditat limitada.
+     * Retorna el mejor movimiento posible para el jugador dado.
      *
-     * @param board Estat actual del tauler
-     * @param depth Profunditat màxima de cerca
-     * @param player Jugador per al qual es vol trobar la millor jugada (IA)
-     * @return Move amb la millor jugada trobada
+     * @param board estado actual del tablero.
+     * @param depth profundidad máxima de búsqueda.
+     * @param player jugador (IA) que realiza el movimiento.
+     * @return el mejor movimiento encontrado.
      */
     public Move getBestMove(Board board, int depth, Player player) {
-        List<Move> moves = rules.getValidMoves(board);
+        List<Integer> validMoves = getValidMoves(board);
         Move bestMove = null;
         int bestValue = Integer.MIN_VALUE;
 
-        for (Move move : moves) {
+        for (int column : validMoves) {
             Board simulated = board.copy();
-            rules.makeMove(simulated, move, player);
+            GameRules.applyMove(simulated, column, player);
+
             int value = minimax(simulated, depth - 1, false, player, player.getOpponent());
+
             if (value > bestValue) {
                 bestValue = value;
-                bestMove = move;
+                bestMove = new Move(column);
             }
         }
+
         return bestMove;
     }
 
     /**
-     * Implementació recursiva de Minimax.
+     * Función recursiva del algoritmo Minimax.
      *
-     * @param board Estat actual del tauler
-     * @param depth Profunditat actual
-     * @param maximizing Si és el torn del jugador IA (true) o del rival (false)
-     * @param maximizingPlayer Jugador IA
-     * @param currentPlayer Jugador que juga en aquest torn
-     * @return Valor enter amb la puntuació de la millor jugada possible
+     * @param board tablero actual.
+     * @param depth profundidad restante.
+     * @param maximizing indica si es turno de la IA (true) o del oponente (false).
+     * @param maximizingPlayer jugador IA.
+     * @param currentPlayer jugador actual.
+     * @return valor heurístico del tablero.
      */
     private int minimax(Board board, int depth, boolean maximizing, Player maximizingPlayer, Player currentPlayer) {
-        if (depth == 0 || rules.isGameOver(board)) {
+        // Condiciones de final de juego
+        if (depth == 0 || isTerminalState(board, maximizingPlayer, currentPlayer)) {
             return score.score(board, maximizingPlayer);
         }
 
-        List<Move> moves = rules.getValidMoves(board);
-        if (moves.isEmpty()) {
+        List<Integer> validMoves = getValidMoves(board);
+
+        if (validMoves.isEmpty()) {
             return score.score(board, maximizingPlayer);
         }
 
         int bestValue = maximizing ? Integer.MIN_VALUE : Integer.MAX_VALUE;
 
-        for (Move move : moves) {
+        for (int column : validMoves) {
             Board simulated = board.copy();
-            rules.makeMove(simulated, move, currentPlayer);
+            GameRules.applyMove(simulated, column, currentPlayer);
+
             int value = minimax(simulated, depth - 1, !maximizing, maximizingPlayer, currentPlayer.getOpponent());
 
             if (maximizing) {
@@ -88,5 +101,37 @@ public class Minimax {
         }
 
         return bestValue;
+    }
+
+    /**
+     * Genera una lista de columnas válidas donde se puede jugar.
+     * 
+     * @param board tablero actual
+     * @return lista de índices de columna disponibles
+     */
+    private List<Integer> getValidMoves(Board board) {
+        List<Integer> valid = new ArrayList<>();
+        for (int c = 0; c < Board.COLUMNS; c++) {
+            if (GameRules.isValidMove(board, c)) {
+                valid.add(c);
+            }
+        }
+        return valid;
+    }
+
+    /**
+     * Comprueba si el tablero está en un estado terminal:
+     * - Victoria de cualquier jugador.
+     * - Empate (tablero lleno).
+     *
+     * @param board tablero actual
+     * @param player1 jugador IA
+     * @param player2 jugador oponente
+     * @return true si el juego ha terminado
+     */
+    private boolean isTerminalState(Board board, Player player1, Player player2) {
+        Token t1 = new Token(player1);
+        Token t2 = new Token(player2);
+        return GameRules.checkWin(board, t1) || GameRules.checkWin(board, t2) || GameRules.isBoardFull(board);
     }
 }
