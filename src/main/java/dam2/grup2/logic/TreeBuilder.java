@@ -18,7 +18,9 @@ import dam2.grup2.entities.Player;
  *
  * Este árbol puede ser usado por algoritmos como Minimax para decidir
  * la mejor jugada posible.
-*/
+ *
+ * Esta versión utiliza instancias completas de Player con oponente asignado.
+ */
 
 public class TreeBuilder {
 
@@ -29,10 +31,12 @@ public class TreeBuilder {
      * Método principal que genera el árbol completo desde el nodo raíz.
      *
      * @param root nodo raíz que representa el estado inicial del tablero
+     * @param playerX jugador con símbolo 'X'
+     * @param playerO jugador con símbolo 'O'
      * @return el nodo raíz con todos sus hijos generados
      */
-    public static Node generateTree(Node root) {
-        generateChildren(root, 0, root.getPlayer());
+    public static Node generateTree(Node root, Player playerX, Player playerO) {
+        generateChildren(root, 0, root.getPlayer(), playerX, playerO);
         return root;
     }
 
@@ -40,15 +44,20 @@ public class TreeBuilder {
      * Método recursivo que genera los hijos de un nodo hasta alcanzar el nivel máximo.
      *
      * @param node nodo actual
-     * @param level nivel actual de profundidad
-     * @param currentPlayer jugador que realiza el movimiento en este nivel
+     * @param level profundidad actual
+     * @param currentPlayerId identificador del jugador actual (1 = X, 2 = O)
+     * @param playerX instancia del jugador X
+     * @param playerO instancia del jugador O
      */
-    private static void generateChildren(Node node, int level, int currentPlayer) {
+    private static void generateChildren(Node node, int level, int currentPlayerId, Player playerX, Player playerO) {
         // Caso base: si alcanzamos el nivel máximo, detenemos la recursión
         if (level >= MAX_LEVEL) return;
 
         // Alternamos el jugador para el siguiente turno
-        int nextPlayer = (currentPlayer == 1) ? 2 : 1;
+        int nextPlayerId = (currentPlayerId == 1) ? 2 : 1;
+
+        // Determinar instancia del jugador actual
+        Player currentPlayer = (currentPlayerId == 1) ? playerX : playerO;
 
         // Recorremos todas las columnas posibles del tablero
         for (int col = 0; col < Board.COLUMNS; col++) {
@@ -56,22 +65,39 @@ public class TreeBuilder {
             if (!node.getBoardState().isColumnFull(col)) {
                 // Creamos una copia del tablero para simular el movimiento
                 Board newBoard = node.getBoardState().copy();
-                newBoard.placeDisc(col, currentPlayer);
+                newBoard.placeDisc(col, currentPlayerId);
 
                 // Creamos un nuevo nodo hijo con el nuevo estado del tablero
-                Node child = new Node(newBoard, currentPlayer, col);
+                Node child = new Node(newBoard, currentPlayerId, col);
 
                 // Evaluamos el tablero con la heurística de Score
                 Score score = new Score();
-                char symbol = (currentPlayer == 1) ? 'X' : 'O';
-                child.setScore(score.score(newBoard, new Player(symbol)));
+                child.setScore(score.score(newBoard, currentPlayer));
 
                 // Añadimos el hijo al nodo actual
                 node.addChild(child);
 
                 // Llamada recursiva para generar los hijos del nuevo nodo
-                generateChildren(child, level + 1, nextPlayer);
+                generateChildren(child, level + 1, nextPlayerId, playerX, playerO);
             }
+        }
+    }
+
+    /**
+     * Muestra el árbol de jugadas por consola de forma jerárquica.
+     *
+     * @param node nodo actual del árbol
+     * @param level profundidad actual (usado para indentación visual)
+     */
+    public static void showTree(Node node, int level) {
+        String indent = "  ".repeat(level);
+        System.out.println(indent + "Nivel " + level
+                + " | Jugador: " + (node.getPlayer() == 1 ? "X" : "O")
+                + " | Columna: " + node.getColumn()
+                + " | Score: " + node.getScore());
+
+        for (Node child : node.getChildren()) {
+            showTree(child, level + 1);
         }
     }
 }
