@@ -8,7 +8,6 @@ import dam2.grup2.entities.Board;
 import dam2.grup2.entities.Move;
 import dam2.grup2.entities.Player;
 import java.util.List;
-import logic.Score;
 
 /**
  * Clase que implementa el algoritmo Minimax para el juego Conecta 4.
@@ -37,13 +36,13 @@ public class Minimax {
      * @return el mejor movimiento encontrado.
      */
     public Move getBestMove(Board board, int depth, Player player) {
-        List<Integer> validMoves = getValidMoves(board);
+        List<Integer> validMoves = GameRules.getValidMoves(board);
         Move bestMove = null;
         int bestValue = Integer.MIN_VALUE;
 
         for (int column : validMoves) {
             Board simulated = board.copy();
-            logic.GameRules.applyMove(simulated, column, player);
+            GameRules.applyMove(simulated, column, player);
 
             int value = minimax(simulated, depth - 1, false, player, player.getOpponent());
 
@@ -72,7 +71,7 @@ public class Minimax {
             return score.score(board, maximizingPlayer);
         }
 
-        List<Integer> validMoves = logic.GameRules.getValidMoves(board);
+        List<Integer> validMoves = GameRules.getValidMoves(board);
 
         if (validMoves.isEmpty()) {
             return score.score(board, maximizingPlayer);
@@ -82,7 +81,7 @@ public class Minimax {
 
         for (int column : validMoves) {
             Board simulated = board.copy();
-            logic.GameRules.applyMove(simulated, column, currentPlayer);
+            GameRules.applyMove(simulated, column, currentPlayer);
 
             int value = minimax(simulated, depth - 1, !maximizing, maximizingPlayer, currentPlayer.getOpponent());
 
