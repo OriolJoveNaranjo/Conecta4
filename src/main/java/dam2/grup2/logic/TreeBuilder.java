@@ -6,61 +6,72 @@ package dam2.grup2.logic;
 
 import dam2.grup2.entities.Board;
 import dam2.grup2.entities.Node;
-
-/**
- *
+import dam2.grup2.entities.Player;
+ /**
+  * 
  * @author alber
  */
+
+/**
+ * TreeBuilder - Clase encargada de construir el árbol de jugadas posibles
+ * en el juego Conecta 4, hasta un nivel de profundidad determinado.
+ *
+ * Este árbol puede ser usado por algoritmos como Minimax para decidir
+ * la mejor jugada posible.
+*/
+
 public class TreeBuilder {
 
-    // Nivel máximo del árbol
-    private static final int NIVELL_MAXIM = 4;
+    /** Nivel máximo de profundidad del árbol */
+    private static final int MAX_LEVEL = 4;
 
-    // Genera el árbol completo desde la raíz
-    public static Node generaArbol(Node raiz) {
-        generaFills(raiz, 0, raiz.getJugador()); // empezamos desde nivel 0
-        return raiz;
-    }
-
-    // Genera los hijos recursivamente hasta el nivel máximo
-    private static void generaFills(Node node, int nivell, int jugadorActual) {
-        //Caso base: si llegamos al nivel máximo, no generar más hijos
-        if (nivell >= NIVELL_MAXIM) {
-            return;
-        }
-
-        int seguentJugador = (jugadorActual == 1) ? 2 : 1; // alternamos jugador
-
-        // Recorremos todas las columnas posibles
-        for (int col = 0; col < Board.MAX_COL; col++) {
-            if (!node.getEstat().columnaPlena(col)) {
-                Board nouTauler = node.getEstat().copia();
-                nouTauler.posarFicha(col, jugadorActual);
-
-                Node fill = new Node(nouTauler, jugadorActual, col);
-                fill.setValor(nouTauler.score(jugadorActual));
-
-                node.addFill(fill);
-
-                // Llamada recursiva incrementando el nivel
-                generaFills(fill, nivell + 1, seguentJugador);
-            }
-        }
+    /**
+     * Método principal que genera el árbol completo desde el nodo raíz.
+     *
+     * @param root nodo raíz que representa el estado inicial del tablero
+     * @return el nodo raíz con todos sus hijos generados
+     */
+    public static Node generateTree(Node root) {
+        generateChildren(root, 0, root.getPlayer());
+        return root;
     }
 
     /**
-     * Muestra el árbol de jugadas por consola
+     * Método recursivo que genera los hijos de un nodo hasta alcanzar el nivel máximo.
+     *
+     * @param node nodo actual
+     * @param level nivel actual de profundidad
+     * @param currentPlayer jugador que realiza el movimiento en este nivel
      */
-    public static void mostraArbre(Node node, int nivell) {
-        String espai = "  ".repeat(nivell);
+    private static void generateChildren(Node node, int level, int currentPlayer) {
+        // Caso base: si alcanzamos el nivel máximo, detenemos la recursión
+        if (level >= MAX_LEVEL) return;
 
-        System.out.println(espai + "Nivell " + nivell
-                + " | Jugador: " + (node.getJugador() == 1 ? "X" : "O")
-                + " | Columna: " + node.getColumna()
-                + " | Score: " + node.getValor());
+        // Alternamos el jugador para el siguiente turno
+        int nextPlayer = (currentPlayer == 1) ? 2 : 1;
 
-        for (Node fill : node.getFills()) {
-            mostraArbre(fill, nivell + 1);
+        // Recorremos todas las columnas posibles del tablero
+        for (int col = 0; col < Board.COLUMNS; col++) {
+            // Si la columna no está llena, podemos colocar una ficha
+            if (!node.getBoardState().isColumnFull(col)) {
+                // Creamos una copia del tablero para simular el movimiento
+                Board newBoard = node.getBoardState().copy();
+                newBoard.placeDisc(col, currentPlayer);
+
+                // Creamos un nuevo nodo hijo con el nuevo estado del tablero
+                Node child = new Node(newBoard, currentPlayer, col);
+
+                // Evaluamos el tablero con la heurística de Score
+                Score score = new Score();
+                char symbol = (currentPlayer == 1) ? 'X' : 'O';
+                child.setScore(score.score(newBoard, new Player(symbol)));
+
+                // Añadimos el hijo al nodo actual
+                node.addChild(child);
+
+                // Llamada recursiva para generar los hijos del nuevo nodo
+                generateChildren(child, level + 1, nextPlayer);
+            }
         }
     }
 }
