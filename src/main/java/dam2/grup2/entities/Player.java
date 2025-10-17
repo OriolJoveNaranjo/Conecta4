@@ -33,6 +33,15 @@ public class Player {
         this.name = name;
         this.symbol = symbol;
     }
+    
+    /**
+     * Crea un jugador solo con símbolo (usado para IA o simulaciones).
+     * @param symbol símbolo del jugador ('X' o 'O')
+     */
+    public Player(char symbol) {
+        this.name = "Jugador " + symbol;
+        this.symbol = symbol;
+    }
 
     /** @return el nombre del jugador */
     public String getName() {
