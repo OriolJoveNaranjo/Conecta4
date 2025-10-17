@@ -7,80 +7,95 @@ package dam2.grup2.entities;
 import dam2.grup2.entities.Board;
 import java.util.ArrayList;
 import java.util.List;
-
 /**
- *
+ * 
  * @author orjon
  */
+
+/**
+ * Clase Node - Representa un nodo en el árbol de jugadas del juego Conecta 4.
+ * Cada nodo contiene el estado del tablero, el jugador que hizo la jugada,
+ * la columna donde se colocó la ficha, el valor heurístico del tablero,
+ * el nodo padre y una lista de hijos que representan las jugadas siguientes.
+ *
+ * Esta clase se utiliza en la construcción del árbol de decisiones para
+ * algoritmos como Minimax.
+ */
 public class Node {
-   private Board estat;          // Estat del taullel
-    private int jugador;         // Jugador fa la jugada (x = 1, o = 2 y lloc buit es 0)
-    private int columna;         // Columna on s'ha jugat la fitxa
-    private int valor;           // Valor heurístic del node
-    private Node pare;           // Node pare
-    private List<Node> fills;    // Fills (següents jugades possibles)
+    private Board boardState;       // Estado del tablero
+    private int player;             // Jugador que realiza la jugada (1 = X, 2 = O, 0 = vacío)
+    private int column;             // Columna donde se ha colocado la ficha
+    private int score;              // Valor heurístico del nodo
+    private Node parent;            // Nodo padre
+    private List<Node> children;    // Hijos (siguientes jugadas posibles)
 
     // Constructor principal
-    public Node(Board estat, int jugador, int columna) {
-        this.estat = estat;
-        this.jugador = jugador;
-        this.columna = columna;
-        this.valor = 0;
-        this.fills = new ArrayList<>();
-        this.pare = null;
-    }
-    // Metodes getter y setter
-    public Board getEstat() {
-        return estat;
+    public Node(Board boardState, int player, int column) {
+        this.boardState = boardState;
+        this.player = player;
+        this.column = column;
+        this.score = 0;
+        this.children = new ArrayList<>();
+        this.parent = null;
     }
 
-    public void setEstat(Board estat) {
-        this.estat = estat;
+    // Métodos getter y setter
+    public Board getBoardState() {
+        return boardState;
     }
 
-    public int getJugador() {
-        return jugador;
+    public void setBoardState(Board boardState) {
+        this.boardState = boardState;
     }
 
-    public void setJugador(int jugador) {
-        this.jugador = jugador;
+    public int getPlayer() {
+        return player;
     }
 
-    public int getColumna() {
-        return columna;
+    public void setPlayer(int player) {
+        this.player = player;
     }
 
-    public void setColumna(int columna) {
-        this.columna = columna;
+    public int getColumn() {
+        return column;
     }
 
-    public int getValor() {
-        return valor;
+    public void setColumn(int column) {
+        this.column = column;
     }
 
-    public void setValor(int valor) {
-        this.valor = valor;
+    public int getScore() {
+        return score;
     }
 
-    public Node getPare() {
-        return pare;
+    public void setScore(int score) {
+        this.score = score;
     }
 
-    public void setPare(Node pare) {
-        this.pare = pare;
+    public Node getParent() {
+        return parent;
     }
 
-    public List<Node> getFills() {
-        return fills;
+    public void setParent(Node parent) {
+        this.parent = parent;
     }
 
-    public void setFills(List<Node> fills) {
-        this.fills = fills;
+    public List<Node> getChildren() {
+        return children;
     }
 
-    //Afegeix un fill i asigna un pare
-    public void addFill(Node n) {
-        this.fills.add(n);
-        n.setPare(this);
+    public void setChildren(List<Node> children) {
+        this.children = children;
+    }
+
+    /**
+     * Añade un hijo al nodo actual y asigna el nodo padre al hijo.
+     *
+     * @param child nodo hijo que se va a añadir
+     */
+    public void addChild(Node child) {
+        this.children.add(child);
+        child.setParent(this);
     }
 }
+
