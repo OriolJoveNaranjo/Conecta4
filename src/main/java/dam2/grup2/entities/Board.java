@@ -6,8 +6,8 @@ package dam2.grup2.entities;
  */
 
 public class Board {
-    private final int ROWS = 6;
-    private final int COLUMNS = 7;
+    public static int ROWS = 6;
+    public static int COLUMNS = 7;
     private final char[][] board;
 
     public Board() {
@@ -51,5 +51,21 @@ public class Board {
             System.out.println("|");
         }
         System.out.println("---------------------");
+    }    
+    /**
+     * Crea y devuelve una copia profunda (deep copy) del tablero actual.
+     * Esto permite clonar el estado del tablero sin afectar el original.
+     *
+     * @return Un nuevo objeto Board con el mismo contenido.
+     */
+    public Board copy() {
+        Board newBoard = new Board(); // nuevo tablero vacío
+        // Copiar cada celda del tablero actual al nuevo
+        for (int i = 0; i < ROWS; i++) {
+            for (int j = 0; j < COLUMNS; j++) {
+                newBoard.board[i][j] = this.board[i][j];
+            }
+        }
+        return newBoard;
     }
 }
