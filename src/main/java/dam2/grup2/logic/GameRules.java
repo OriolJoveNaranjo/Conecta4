@@ -4,11 +4,12 @@
  */
 package dam2.grup2.logic;
 
-
 import dam2.grup2.entities.Board;
 import dam2.grup2.entities.Cell;
 import dam2.grup2.entities.Player;
 import dam2.grup2.entities.Token;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Clase que contiene las reglas del juego Conecta4.
@@ -67,7 +68,7 @@ public class GameRules {
     */
    public static boolean checkWin(Board board, Token token) {
        // Obtenemos todas las celdas del tablero
-       Cell[][] cells = board.getCells();
+       Cell[][] cells = board.getCell();
 
        // Guardamos el símbolo del jugador para comparar con las fichas del tablero
        char owner = token.getOwner().getSymbol();
@@ -145,4 +146,37 @@ public class GameRules {
         }
         return true; // Todas las columnas están llenas
     }
+
+    /**
+     * Genera una lista de columnas válidas donde se puede jugar.
+     * 
+     * @param board tablero actual
+     * @return lista de índices de columna disponibles
+     */
+    public static List<Integer> getValidMoves(Board board) {
+        List<Integer> valid = new ArrayList<>();
+        for (int c = 0; c < Board.COLUMNS; c++) {
+            if (GameRules.isValidMove(board, c)) {
+                valid.add(c);
+            }
+        }
+        return valid;
+    }
+
+    /**
+     * Comprueba si el tablero está en un estado terminal:
+     * - Victoria de cualquier jugador.
+     * - Empate (tablero lleno).
+     *
+     * @param board tablero actual
+     * @param player1 jugador IA
+     * @param player2 jugador oponente
+     * @return true si el juego ha terminado
+     */
+    public static boolean isTerminalState(Board board, Player player1, Player player2) {
+        Token t1 = new Token(player1);
+        Token t2 = new Token(player2);
+        return GameRules.checkWin(board, t1) || GameRules.checkWin(board, t2) || GameRules.isBoardFull(board);
+    }
 }
+

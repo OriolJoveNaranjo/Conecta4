@@ -6,61 +6,98 @@ package dam2.grup2.logic;
 
 import dam2.grup2.entities.Board;
 import dam2.grup2.entities.Node;
-
-/**
- *
+import dam2.grup2.entities.Player;
+ /**
+  * 
  * @author alber
  */
+
+/**
+ * TreeBuilder - Clase encargada de construir el árbol de jugadas posibles
+ * en el juego Conecta 4, hasta un nivel de profundidad determinado.
+ *
+ * Este árbol puede ser usado por algoritmos como Minimax para decidir
+ * la mejor jugada posible.
+ *
+ * Esta versión utiliza instancias completas de Player con oponente asignado.
+ */
+
 public class TreeBuilder {
 
-    // Nivel máximo del árbol
-    private static final int NIVELL_MAXIM = 4;
+    /** Nivel máximo de profundidad del árbol */
+    private static final int MAX_LEVEL = 4;
 
-    // Genera el árbol completo desde la raíz
-    public static Node generaArbol(Node raiz) {
-        generaFills(raiz, 0, raiz.getJugador()); // empezamos desde nivel 0
-        return raiz;
+    /**
+     * Método principal que genera el árbol completo desde el nodo raíz.
+     *
+     * @param root nodo raíz que representa el estado inicial del tablero
+     * @param playerX jugador con símbolo 'X'
+     * @param playerO jugador con símbolo 'O'
+     * @return el nodo raíz con todos sus hijos generados
+     */
+    public static Node generateTree(Node root, Player playerX, Player playerO) {
+        generateChildren(root, 0, root.getPlayer(), playerX, playerO);
+        return root;
     }
 
-    // Genera los hijos recursivamente hasta el nivel máximo
-    private static void generaFills(Node node, int nivell, int jugadorActual) {
-        //Caso base: si llegamos al nivel máximo, no generar más hijos
-        if (nivell >= NIVELL_MAXIM) {
-            return;
-        }
+    /**
+     * Método recursivo que genera los hijos de un nodo hasta alcanzar el nivel máximo.
+     *
+     * @param node nodo actual
+     * @param level profundidad actual
+     * @param currentPlayerId identificador del jugador actual (1 = X, 2 = O)
+     * @param playerX instancia del jugador X
+     * @param playerO instancia del jugador O
+     */
+    private static void generateChildren(Node node, int level, int currentPlayerId, Player playerX, Player playerO) {
+        // Caso base: si alcanzamos el nivel máximo, detenemos la recursión
+        if (level >= MAX_LEVEL) return;
 
-        int seguentJugador = (jugadorActual == 1) ? 2 : 1; // alternamos jugador
+        // Alternamos el jugador para el siguiente turno
+        int nextPlayerId = (currentPlayerId == 1) ? 2 : 1;
 
-        // Recorremos todas las columnas posibles
-        for (int col = 0; col < Board.MAX_COL; col++) {
-            if (!node.getEstat().columnaPlena(col)) {
-                Board nouTauler = node.getEstat().copia();
-                nouTauler.posarFicha(col, jugadorActual);
+        // Determinar instancia del jugador actual
+        Player currentPlayer = (currentPlayerId == 1) ? playerX : playerO;
 
-                Node fill = new Node(nouTauler, jugadorActual, col);
-                fill.setValor(nouTauler.score(jugadorActual));
+        // Recorremos todas las columnas posibles del tablero
+        for (int col = 0; col < Board.COLUMNS; col++) {
+            // Si la columna no está llena, podemos colocar una ficha
+            if (!node.getBoardState().isColumnFull(col)) {
+                // Creamos una copia del tablero para simular el movimiento
+                Board newBoard = node.getBoardState().copy();
+                newBoard.placeDisc(col, currentPlayer); 
 
-                node.addFill(fill);
+                // Creamos un nuevo nodo hijo con el nuevo estado del tablero
+                Node child = new Node(newBoard, currentPlayerId, col);
 
-                // Llamada recursiva incrementando el nivel
-                generaFills(fill, nivell + 1, seguentJugador);
+                // Evaluamos el tablero con la heurística de Score
+                Score score = new Score();
+                child.setScore(score.score(newBoard, currentPlayer));
+
+                // Añadimos el hijo al nodo actual
+                node.addChild(child);
+
+                // Llamada recursiva para generar los hijos del nuevo nodo
+                generateChildren(child, level + 1, nextPlayerId, playerX, playerO);
             }
         }
     }
 
     /**
-     * Muestra el árbol de jugadas por consola
+     * Muestra el árbol de jugadas por consola de forma jerárquica.
+     *
+     * @param node nodo actual del árbol
+     * @param level profundidad actual (usado para indentación visual)
      */
-    public static void mostraArbre(Node node, int nivell) {
-        String espai = "  ".repeat(nivell);
+    public static void showTree(Node node, int level) {
+        String indent = "  ".repeat(level);
+        System.out.println(indent + "Nivel " + level
+                + " | Jugador: " + (node.getPlayer() == 1 ? "X" : "O")
+                + " | Columna: " + node.getColumn()
+                + " | Score: " + node.getScore());
 
-        System.out.println(espai + "Nivell " + nivell
-                + " | Jugador: " + (node.getJugador() == 1 ? "X" : "O")
-                + " | Columna: " + node.getColumna()
-                + " | Score: " + node.getValor());
-
-        for (Node fill : node.getFills()) {
-            mostraArbre(fill, nivell + 1);
+        for (Node child : node.getChildren()) {
+            showTree(child, level + 1);
         }
     }
 }
