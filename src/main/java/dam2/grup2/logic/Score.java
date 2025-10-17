@@ -25,47 +25,47 @@ import dam2.grup2.entities.Token;
  * Este sistema de puntuación se usa en el algoritmo Minimax.
  */
 public class Score {
-    private static final int FILAS = 6;
-    private static final int COLUMNAS = 7;
+    private static final int ROWS = 6;
+    private static final int COLUMNS = 7;
 
     /**
      * Evalúa el tablero actual para un jugador.
      *
      * @param board Tablero del juego
-     * @param jugador Jugador para el cual se evalúa el tablero
+     * @param player Jugador para el cual se evalúa el tablero
      * @return Valor entero positivo si el tablero es favorable, negativo si es desfavorable
      */
-    public int score(Board board, Player jugador) {
-        int puntuacionTotal = 0;
-        char fichaJugador = jugador.getSymbol(); // Ejemplo: 'X' o 'O'
-        char fichaOponente = jugador.getOpponent().getSymbol();
+    public int score(Board board, Player player) {
+        int totalScore = 0;
+        char playerSymbol = player.getSymbol(); // Ejemplo: 'X' o 'O'
+        char opponentSymbol = player.getOpponent().getSymbol();
 
         // 1️⃣ Bonus por controlar el centro del tablero (columna 3)
-        puntuacionTotal += controlCentro(board, fichaJugador);
+        totalScore += centerControl(board, playerSymbol);
 
         // 2️⃣ Analizar todas las direcciones posibles (horizontal, vertical y diagonales)
-        for (int fila = 0; fila < FILAS; fila++) {
-            for (int col = 0; col < COLUMNAS; col++) {
+        for (int row = 0; row < ROWS; row++) {
+            for (int col = 0; col < COLUMNS; col++) {
                 // Horizontal →
-                if (col + 3 < COLUMNAS) {
-                    puntuacionTotal += evaluarVentana(board, fila, col, 0, 1, fichaJugador, fichaOponente);
+                if (col + 3 < COLUMNS) {
+                    totalScore += evaluateWindow(board, row, col, 0, 1, playerSymbol, opponentSymbol);
                 }
                 // Vertical ↓
-                if (fila + 3 < FILAS) {
-                    puntuacionTotal += evaluarVentana(board, fila, col, 1, 0, fichaJugador, fichaOponente);
+                if (row + 3 < ROWS) {
+                    totalScore += evaluateWindow(board, row, col, 1, 0, playerSymbol, opponentSymbol);
                 }
                 // Diagonal ↘
-                if (fila + 3 < FILAS && col + 3 < COLUMNAS) {
-                    puntuacionTotal += evaluarVentana(board, fila, col, 1, 1, fichaJugador, fichaOponente);
+                if (row + 3 < ROWS && col + 3 < COLUMNS) {
+                    totalScore += evaluateWindow(board, row, col, 1, 1, playerSymbol, opponentSymbol);
                 }
                 // Diagonal ↙
-                if (fila - 3 >= 0 && col + 3 < COLUMNAS) {
-                    puntuacionTotal += evaluarVentana(board, fila, col, -1, 1, fichaJugador, fichaOponente);
+                if (row - 3 >= 0 && col + 3 < COLUMNS) {
+                    totalScore += evaluateWindow(board, row, col, -1, 1, playerSymbol, opponentSymbol);
                 }
             }
         }
 
-        return puntuacionTotal;
+        return totalScore;
     }
 
     /**
@@ -73,38 +73,38 @@ public class Score {
      * y devuelve su puntuación según las fichas del jugador y del oponente.
      *
      * @param board Tablero
-     * @param fila Fila inicial
+     * @param row Fila inicial
      * @param col Columna inicial
-     * @param dFila Incremento de fila (dirección)
+     * @param dRow Incremento de fila (dirección)
      * @param dCol Incremento de columna (dirección)
-     * @param fichaJugador Símbolo del jugador actual
-     * @param fichaOponente Símbolo del jugador oponente
+     * @param playerSymbol Símbolo del jugador actual
+     * @param opponentSymbol Símbolo del jugador oponente
      * @return Puntuación de esa ventana concreta
      */
-    private int evaluarVentana(Board board, int fila, int col, int dFila, int dCol, char fichaJugador, char fichaOponente) {
-        int contadorJugador = 0;
-        int contadorOponente = 0;
+    private int evaluateWindow(Board board, int row, int col, int dRow, int dCol, char playerSymbol, char opponentSymbol) {
+        int playerCount = 0;
+        int opponentCount = 0;
 
         // Recorre las 4 casillas de la ventana
         for (int i = 0; i < 4; i++) {
-            Cell cell = board.getCell(fila + i * dFila, col + i * dCol);
+            Cell cell = board.getCell(row + i * dRow, col + i * dCol);
             Token token = cell.getToken();
 
             // Si hay ficha, comprobamos de quién es
             if (token != null) {
                 char symbol = token.getOwner().getSymbol();
-                if (symbol == fichaJugador) contadorJugador++;
-                else if (symbol == fichaOponente) contadorOponente++;
+                if (symbol == playerSymbol) playerCount++;
+                else if (symbol == opponentSymbol) opponentCount++;
             }
         }
 
         // 3️⃣ Asignar puntuación según el patrón encontrado
-        if (contadorJugador == 4) return 10000;      // victoria directa
-        if (contadorOponente == 4) return -10000;    // derrota directa
-        if (contadorJugador == 3 && contadorOponente == 0) return 100;   // ventaja clara
-        if (contadorJugador == 2 && contadorOponente == 0) return 10;    // pequeña ventaja
-        if (contadorOponente == 3 && contadorJugador == 0) return -100;  // amenaza fuerte del rival
-        if (contadorOponente == 2 && contadorJugador == 0) return -10;   // amenaza leve del rival
+        if (playerCount == 4) return 10000;      // victoria directa
+        if (opponentCount == 4) return -10000;   // derrota directa
+        if (playerCount == 3 && opponentCount == 0) return 100;   // ventaja clara
+        if (playerCount == 2 && opponentCount == 0) return 10;    // pequeña ventaja
+        if (opponentCount == 3 && playerCount == 0) return -100;  // amenaza fuerte del rival
+        if (opponentCount == 2 && playerCount == 0) return -10;   // amenaza leve del rival
 
         return 0; // situación neutra
     }
@@ -114,23 +114,23 @@ public class Score {
      * Esta columna permite más oportunidades de conectar 4 fichas.
      *
      * @param board Tablero actual
-     * @param fichaJugador Ficha del jugador ('X' o 'O')
+     * @param playerSymbol Ficha del jugador ('X' o 'O')
      * @return Puntuación adicional positiva por controlar el centro
      */
-    private int controlCentro(Board board, char fichaJugador) {
-        int columnaCentro = COLUMNAS / 2; // Columna 3 en un tablero 7x6
-        int puntos = 0;
+    private int centerControl(Board board, char playerSymbol) {
+        int centerColumn = COLUMNS / 2; // Columna 3 en un tablero 7x6
+        int points = 0;
 
-        for (int fila = 0; fila < FILAS; fila++) {
-            Cell cell = board.getCell(fila, columnaCentro);
+        for (int row = 0; row < ROWS; row++) {
+            Cell cell = board.getCell(row, centerColumn);
             Token token = cell.getToken();
 
-            if (token != null && token.getOwner().getSymbol() == fichaJugador) {
-                puntos += 5; // cada ficha en el centro da +5 puntos
+            if (token != null && token.getOwner().getSymbol() == playerSymbol) {
+                points += 5; // cada ficha en el centro da +5 puntos
             }
         }
 
-        return puntos;
+        return points;
     }
 }
 
