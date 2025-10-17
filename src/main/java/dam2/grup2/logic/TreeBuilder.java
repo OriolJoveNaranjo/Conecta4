@@ -14,36 +14,36 @@ import dam2.grup2.entities.Node;
 public class TreeBuilder {
 
     // Nivel máximo del árbol
-    private static final int NIVELL_MAXIM = 4;
+    private static final int LVL_MAX = 4;
 
     // Genera el árbol completo desde la raíz
-    public static Node generaArbol(Node raiz) {
-        generaFills(raiz, 0, raiz.getJugador()); // empezamos desde nivel 0
-        return raiz;
+    public static Node treeGenerator(Node root) {
+        childGenerator(root, 0, root.getJugador()); // empezamos desde nivel 0
+        return root;
     }
 
     // Genera los hijos recursivamente hasta el nivel máximo
-    private static void generaFills(Node node, int nivell, int jugadorActual) {
+    private static void childGenerator(Node root, int level, int currentPlayer) {
         //Caso base: si llegamos al nivel máximo, no generar más hijos
-        if (nivell >= NIVELL_MAXIM) {
+        if (level >= LVL_MAX) {
             return;
         }
 
-        int seguentJugador = (jugadorActual == 1) ? 2 : 1; // alternamos jugador
+        int nextPlayer = (currentPlayer == 1) ? 2 : 1; // alternamos jugador
 
         // Recorremos todas las columnas posibles
         for (int col = 0; col < Board.MAX_COL; col++) {
-            if (!node.getEstat().columnaPlena(col)) {
-                Board nouTauler = node.getEstat().copia();
-                nouTauler.posarFicha(col, jugadorActual);
+            if (!root.getEstat().columnaPlena(col)) {
+                Board nouTauler = root.getEstat().copia();
+                nouTauler.putToken(col, currentPlayer);
 
-                Node fill = new Node(nouTauler, jugadorActual, col);
-                fill.setValor(nouTauler.score(jugadorActual));
+                Node fill = new Node(nouTauler, currentPlayer, col);
+                fill.setValor(nouTauler.score(currentPlayer));
 
-                node.addFill(fill);
+                root.addFill(fill);
 
                 // Llamada recursiva incrementando el nivel
-                generaFills(fill, nivell + 1, seguentJugador);
+                childGenerator(fill, level + 1, nextPlayer);
             }
         }
     }
