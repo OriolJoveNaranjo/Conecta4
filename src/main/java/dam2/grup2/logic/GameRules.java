@@ -4,7 +4,6 @@
  */
 package dam2.grup2.logic;
 
-
 import dam2.grup2.entities.Board;
 import dam2.grup2.entities.Cell;
 import dam2.grup2.entities.Player;
@@ -154,7 +153,7 @@ public class GameRules {
      * @param board tablero actual
      * @return lista de índices de columna disponibles
      */
-    List<Integer> getValidMoves(Board board) {
+    public static List<Integer> getValidMoves(Board board) {
         List<Integer> valid = new ArrayList<>();
         for (int c = 0; c < Board.COLUMNS; c++) {
             if (GameRules.isValidMove(board, c)) {
@@ -174,7 +173,7 @@ public class GameRules {
      * @param player2 jugador oponente
      * @return true si el juego ha terminado
      */
-    private boolean isTerminalState(Board board, Player player1, Player player2) {
+    public static boolean isTerminalState(Board board, Player player1, Player player2) {
         Token t1 = new Token(player1);
         Token t2 = new Token(player2);
         return GameRules.checkWin(board, t1) || GameRules.checkWin(board, t2) || GameRules.isBoardFull(board);
