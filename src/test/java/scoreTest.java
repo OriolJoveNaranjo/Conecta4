@@ -24,6 +24,9 @@ public class scoreTest {
         Score score = new Score();
         int result = score.score(board, player);
 
+        System.out.println("Score: " + result);
+        board.printBoard();
+
         assertTrue(result > 0, "Una ficha del jugador debería dar puntuación positiva");
     }
 
@@ -40,6 +43,9 @@ public class scoreTest {
 
         Score score = new Score();
         int result = score.score(board, player);
+
+        System.out.println("Score: " + result);
+        board.printBoard();
 
         assertTrue(result < 0, "Dos fichas del oponente deberían dar puntuación negativa");
     }
@@ -58,6 +64,9 @@ public class scoreTest {
 
         Score score = new Score();
         int result = score.score(board, player);
+
+        System.out.println("Score: " + result);
+        board.printBoard();
 
         assertTrue(result >= 100, "Tres fichas seguidas deberían dar puntuación alta");
     }
@@ -104,6 +113,87 @@ public class scoreTest {
         board.printBoard();
 
         assertTrue(result <= -10000, "Cuatro en línea del oponente deberían dar puntuación de derrota");
+    }
+    
+    @Test
+    public void testBlockedThreeInARowGivesNeutralScore() {
+        Board board = new Board();
+        Player player = new Player("Jugador X", 'X');
+        Player opponent = new Player("Jugador O", 'O');
+        player.setOpponent(opponent);
+        opponent.setOpponent(player);
+
+        board.placeDisc(0, player);
+        board.placeDisc(1, player);
+        board.placeDisc(2, player);
+        board.placeDisc(3, opponent); // bloquea la secuencia
+
+        Score score = new Score();
+        int result = score.score(board, player);
+
+        board.printBoard();
+        System.out.println("Score: " + result);
+
+        assertTrue(result < 100, "Secuencia bloqueada no debería dar puntuación alta");
+    }
+    
+    @Test
+    public void testDiagonalVictoryDownRight() {
+        Board board = new Board();
+        Player player = new Player("Jugador X", 'X');
+        Player opponent = new Player("Jugador O", 'O');
+        player.setOpponent(opponent);
+        opponent.setOpponent(player);
+
+        board.getCell(0, 0).setToken(new Token(player));
+        board.getCell(1, 1).setToken(new Token(player));
+        board.getCell(2, 2).setToken(new Token(player));
+        board.getCell(3, 3).setToken(new Token(player));
+
+        Score score = new Score();
+        int result = score.score(board, player);
+
+        board.printBoard();
+        System.out.println("Score: " + result);
+
+        assertTrue(result >= 10000, "Diagonal ↘ de 4 fichas debería dar puntuación de victoria");
+    }
+    @Test
+    public void testDiagonalDefeatUpRight() {
+        Board board = new Board();
+        Player player = new Player("Jugador X", 'X');
+        Player opponent = new Player("Jugador O", 'O');
+        player.setOpponent(opponent);
+        opponent.setOpponent(player);
+
+        board.getCell(3, 0).setToken(new Token(opponent));
+        board.getCell(2, 1).setToken(new Token(opponent));
+        board.getCell(1, 2).setToken(new Token(opponent));
+        board.getCell(0, 3).setToken(new Token(opponent));
+
+        Score score = new Score();
+        int result = score.score(board, player);
+
+        board.printBoard();
+        System.out.println("Score: " + result);
+
+        assertTrue(result <= -10000, "Diagonal ↙ del oponente debería dar puntuación de derrota");
+    }
+    @Test
+    public void testEmptyBoardGivesZeroScore() {
+        Board board = new Board();
+        Player player = new Player("Jugador X", 'X');
+        Player opponent = new Player("Jugador O", 'O');
+        player.setOpponent(opponent);
+        opponent.setOpponent(player);
+
+        Score score = new Score();
+        int result = score.score(board, player);
+
+        board.printBoard();
+        System.out.println("Score: " + result);
+
+        assertEquals(0, result, "Tablero vacío debería dar puntuación neutra");
     }
 
 }
