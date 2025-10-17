@@ -69,7 +69,7 @@ public class GameRules {
     */
    public static boolean checkWin(Board board, Token token) {
        // Obtenemos todas las celdas del tablero
-       Cell[][] cells = board.getCells();
+       Cell[][] cells = board.getCell();
 
        // Guardamos el símbolo del jugador para comparar con las fichas del tablero
        char owner = token.getOwner().getSymbol();
@@ -154,7 +154,7 @@ public class GameRules {
      * @param board tablero actual
      * @return lista de índices de columna disponibles
      */
-    private List<Integer> getValidMoves(Board board) {
+    List<Integer> getValidMoves(Board board) {
         List<Integer> valid = new ArrayList<>();
         for (int c = 0; c < Board.COLUMNS; c++) {
             if (GameRules.isValidMove(board, c)) {
