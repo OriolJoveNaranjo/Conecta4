@@ -8,10 +8,13 @@ import dam2.grup2.entities.Move;
 import dam2.grup2.entities.Player;
 import java.util.List;
 /**
+ * 
+ * @author alber
+ */
+
+/**
  * Clase que implementa el algoritmo Minimax para el juego Conecta 4.
  * Utiliza las reglas definidas en GameRules y la heurística de Score.
- *
- * @author alber
  */
 public class Minimax {
     private final Score score;
