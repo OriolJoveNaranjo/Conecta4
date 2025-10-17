@@ -65,7 +65,7 @@ public class TreeBuilder {
             if (!node.getBoardState().isColumnFull(col)) {
                 // Creamos una copia del tablero para simular el movimiento
                 Board newBoard = node.getBoardState().copy();
-                newBoard.placeDisc(col, currentPlayerId);
+                newBoard.placeDisc(col, currentPlayer); 
 
                 // Creamos un nuevo nodo hijo con el nuevo estado del tablero
                 Node child = new Node(newBoard, currentPlayerId, col);
