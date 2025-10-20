@@ -41,11 +41,11 @@ public class ControlDePartida {
     /**
     * Ejecuta la partida completa.
     */
-    public void jugar() {
+    public void Play() {
         Player currentPlayer = player1; // empieza el humano
-        boolean partidaFinalizada = false;
+        boolean finalized = false;
 
-        while (!partidaFinalizada) {
+        while (!finalized) {
             board.printBoard();
 
             if (currentPlayer == player1) {
@@ -69,11 +69,11 @@ public class ControlDePartida {
             if (GameRules.checkWin(board, new Token(currentPlayer))) {
                 board.printBoard();
                 System.out.println("¡Ha ganado " + currentPlayer.getName() + "!");
-                partidaFinalizada = true;
+                finalized = true;
             } else if (GameRules.isBoardFull(board)) {
                 board.printBoard();
                 System.out.println("¡Empate! El tablero está lleno.");
-                partidaFinalizada = true;
+                finalized = true;
             } else {
                 // Cambiar de turno
                 currentPlayer = currentPlayer.getOpponent();
