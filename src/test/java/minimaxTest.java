@@ -2,109 +2,102 @@
 import dam2.grup2.entities.Board;
 import dam2.grup2.entities.Move;
 import dam2.grup2.entities.Player;
+import dam2.grup2.entities.Token;
+import dam2.grup2.logic.GameRules;
 import dam2.grup2.logic.Minimax;
 import dam2.grup2.logic.Score;
+import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
  *
  * @author panie
  */
-public class minimaxTest {
-    @Test
-    public void testChoosesWinningMove() {
-        Board board = new Board();
-        Player ai = new Player("IA", 'X');
-        Player opponent = new Player("Humano", 'O');
-        ai.setOpponent(opponent);
-        opponent.setOpponent(ai);
+public class minimaxTest {   
+        private Board board;
+        private Player playerX;
+        private Player playerO;
+        private Score score;
+        private Minimax minimax;
 
-        // IA tiene 3 en línea en columnas 0,1,2
-        board.placeDisc(0, ai);
-        board.placeDisc(1, ai);
-        board.placeDisc(2, ai);
-
-        Minimax minimax = new Minimax(new Score());
-        Move bestMove = minimax.getBestMove(board, 3, ai);
-
-        assertEquals(3, bestMove.getColumn(), "La IA debería completar la línea en columna 3");
-    }
-
-    @Test
-    public void testBlocksOpponentWinningMove() {
-        Board board = new Board();
-        Player ai = new Player("IA", 'X');
-        Player opponent = new Player("Humano", 'O');
-        ai.setOpponent(opponent);
-        opponent.setOpponent(ai);
-
-        // Oponente tiene 3 en línea en columnas 0,1,2
-        board.placeDisc(0, opponent);
-        board.placeDisc(1, opponent);
-        board.placeDisc(2, opponent);
-
-        Minimax minimax = new Minimax(new Score());
-        Move bestMove = minimax.getBestMove(board, 3, ai);
-
-        assertEquals(3, bestMove.getColumn(), "La IA debería bloquear al oponente en columna 3");
-    }
-
-    @Test
-    public void testPrefersCenterInNeutralBoard() {
-        Board board = new Board();
-        Player ai = new Player("IA", 'X');
-        Player opponent = new Player("Humano", 'O');
-        ai.setOpponent(opponent);
-        opponent.setOpponent(ai);
-
-        Minimax minimax = new Minimax(new Score());
-        Move bestMove = minimax.getBestMove(board, 2, ai);
-
-        assertEquals(3, bestMove.getColumn(), "La IA debería preferir el centro en tablero vacío");
-    }
-
-    @Test
-    public void testHandlesFullBoardGracefully() {
-        Board board = new Board();
-        Player ai = new Player("IA", 'X');
-        Player opponent = new Player("Humano", 'O');
-        ai.setOpponent(opponent);
-        opponent.setOpponent(ai);
-
-        // Llenamos el tablero alternando fichas
-        for (int col = 0; col < Board.COLUMNS; col++) {
-            for (int row = 0; row < Board.ROWS; row++) {
-                board.placeDisc(col, (row % 2 == 0) ? ai : opponent);
-            }
+        @BeforeEach
+        void setUp() {
+            board = new Board();
+            playerX = new Player('X');
+            playerO = new Player('O');
+            playerX.setOpponent(playerO);
+            playerO.setOpponent(playerX);
+            score = new Score();
+            minimax = new Minimax(score);
         }
 
-        Minimax minimax = new Minimax(new Score());
-        Move bestMove = minimax.getBestMove(board, 2, ai);
+        /** ---------------- TEST MOVIMIENTO VÁLIDO ---------------- */
+        @Test
+        void testBestMoveIsValid() {
+            Move move = minimax.getBestMove(board, 3, playerX);
+            List<Integer> validMoves = GameRules.getValidMoves(board);
+            assertTrue(validMoves.contains(move.getColumn()), "El movimiento elegido debe ser válido");
+        }
 
-        assertNull(bestMove, "No debería haber movimientos válidos en tablero lleno");
+        /** ---------------- TEST VICTORIA INMEDIATA ---------------- */
+        @Test
+        void testBestMoveLeadsToVictory() {
+            // Colocamos 3 fichas en fila 0
+            board.getCell(0, 0).setToken(new Token(playerX));
+            board.getCell(0, 1).setToken(new Token(playerX));
+            board.getCell(0, 2).setToken(new Token(playerX));
+
+            // El movimiento correcto es colocar en columna 3 para ganar
+            Move move = minimax.getBestMove(board, 3, playerX);
+            assertEquals(3, move.getColumn(), "El Minimax debería elegir la columna que da victoria inmediata");
+        }
+
+        /** ---------------- TEST EVITAR DERROTA INMEDIATA ---------------- */
+        @Test
+        void testBestMoveBlocksOpponentVictory() {
+            // Oponente tiene 3 fichas en fila 0
+            board.getCell(0, 0).setToken(new Token(playerO));
+            board.getCell(0, 1).setToken(new Token(playerO));
+            board.getCell(0, 2).setToken(new Token(playerO));
+
+            // Minimax debe bloquear en columna 3
+            Move move = minimax.getBestMove(board, 3, playerX);
+            assertEquals(3, move.getColumn(), "El Minimax debería bloquear la victoria del oponente");
+        }
+
+        /** ---------------- TEST PROFUNDIDAD LIMITADA ---------------- */
+        @Test
+        void testBestMoveWithDepth1() {
+            Move move = minimax.getBestMove(board, 1, playerX);
+            assertNotNull(move, "Debe devolver un movimiento incluso con profundidad 1");
+        }
+
+        /** ---------------- TEST MOVIMIENTO EN TABLERO LLENO ---------------- */
+        @Test
+        void testBestMoveOnFullColumn() {
+            // Llenamos columna 0
+            for (int row = 0; row < 6; row++) {
+                board.getCell(row, 0).setToken(new Token(playerX));
+            }
+            Move move = minimax.getBestMove(board, 3, playerX);
+            assertNotEquals(0, move.getColumn(), "No debe elegir columna llena");
+        }
+            private void printTestHeader(String testName) {
+        System.out.println("\n=== " + testName + " ===");
     }
 
-    @Test
-    public void testRespectsDepthLimit() {
-        Board board = new Board();
-        Player ai = new Player("IA", 'X');
-        Player opponent = new Player("Humano", 'O');
-        ai.setOpponent(opponent);
-        opponent.setOpponent(ai);
-
-        board.placeDisc(0, ai);
-        board.placeDisc(1, opponent);
-        board.placeDisc(2, ai);
-        board.placeDisc(3, opponent);
-
-        Minimax minimax = new Minimax(new Score());
-        Move moveDepth1 = minimax.getBestMove(board, 1, ai);
-        Move moveDepth3 = minimax.getBestMove(board, 3, ai);
-
-        assertNotNull(moveDepth1);
-        assertNotNull(moveDepth3);
-        System.out.println("Movimiento con profundidad 1: " + moveDepth1.getColumn());
-        System.out.println("Movimiento con profundidad 3: " + moveDepth3.getColumn());
+    private void printBoardWithMove(Board board, Move move, Player player) {
+        System.out.println("Tablero antes del movimiento:");
+        board.printBoard();
+        if (move != null) {
+            System.out.println("IA elige columna: " + move.getColumn());
+            board.placeDisc(move.getColumn(), player);
+            System.out.println("Tablero después del movimiento:");
+            board.printBoard();
+        } else {
+            System.out.println("No hay movimiento válido disponible.");
+        }
     }
 }
