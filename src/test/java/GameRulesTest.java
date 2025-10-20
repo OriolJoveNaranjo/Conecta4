@@ -44,12 +44,6 @@ public class GameRulesTest {
     @AfterEach
     public void tearDown() {
     }
-
-    // TODO add test methods here.
-    // The methods must be annotated with annotation @Test. For example:
-    //
-    // @Test
-    // public void hello() {}
     
     @Test
     void testIsValidMove_ColumnValidAndEmpty() {
@@ -67,5 +61,38 @@ public class GameRulesTest {
         assertFalse(GameRules.isValidMove(board, 0));
     }
     
+    @Test
+    void testIsValidMove_ColumnOutOfRangeNegative() {
+        assertFalse(GameRules.isValidMove(board, -1));
+    }
+
+    @Test
+    void testIsValidMove_ColumnOutOfRangePositive() {
+        assertFalse(GameRules.isValidMove(board, Board.COLUMNS));
+    }
+
+    @Test
+    void testApplyMove_ValidMove() {
+        GameRules.applyMove(board, 0, player1);
+        
+        // Verificar que la ficha se colocó en la posición correcta
+        Cell cell = board.getCell(0, 0);
+        assertFalse(cell.isEmpty());
+        assertEquals(player1.getSymbol(), cell.getToken().getOwner().getSymbol());
+    }
     
+
+    @Test
+    void testApplyMove_MultipleMovesSameColumn() {
+        // Aplicar dos movimientos en la misma columna
+        GameRules.applyMove(board, 0, player1);
+        GameRules.applyMove(board, 0, player2);
+        
+        // Verificar que las fichas se apilan correctamente
+        Cell cell1 = board.getCell(0, 0);
+        Cell cell2 = board.getCell(1, 0);
+        
+        assertEquals(player1.getSymbol(), cell1.getToken().getOwner().getSymbol());
+        assertEquals(player2.getSymbol(), cell2.getToken().getOwner().getSymbol());
+    }
 }
