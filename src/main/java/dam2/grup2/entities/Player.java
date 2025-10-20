@@ -20,6 +20,9 @@ public class Player {
 
     /** Símbolo que representa al jugador ('X' o 'O') */
     private final char symbol;
+    
+    /**Jugador oponente */
+    private Player opponent;    
 
     /**
      * Crea un nuevo jugador.
@@ -28,6 +31,15 @@ public class Player {
      */
     public Player(String name, char symbol) {
         this.name = name;
+        this.symbol = symbol;
+    }
+    
+    /**
+     * Crea un jugador solo con símbolo (usado para IA o simulaciones).
+     * @param symbol símbolo del jugador ('X' o 'O')
+     */
+    public Player(char symbol) {
+        this.name = "Jugador " + symbol;
         this.symbol = symbol;
     }
 
@@ -39,6 +51,22 @@ public class Player {
     /** @return el símbolo asociado al jugador */
     public char getSymbol() {
         return symbol;
+    }
+    
+     /**
+     * Asigna el oponente de este jugador.
+     * @param opponent
+     */
+    public void setOpponent(Player opponent) {
+        this.opponent = opponent;
+    }
+    
+     /**
+     * Devuelve el jugador oponente.
+     * @return el oponente 
+     */
+    public Player getOpponent() {
+        return opponent;
     }
 }
 
