@@ -81,7 +81,7 @@ public class Score {
      * @param opponentSymbol Símbolo del jugador oponente
      * @return Puntuación de esa ventana concreta
      */
-    private int evaluateWindow(Board board, int row, int col, int dRow, int dCol, char playerSymbol, char opponentSymbol) {
+    public int evaluateWindow(Board board, int row, int col, int dRow, int dCol, char playerSymbol, char opponentSymbol) {
         int playerCount = 0;
         int opponentCount = 0;
 
@@ -117,7 +117,7 @@ public class Score {
      * @param playerSymbol Ficha del jugador ('X' o 'O')
      * @return Puntuación adicional positiva por controlar el centro
      */
-    private int centerControl(Board board, char playerSymbol) {
+    public int centerControl(Board board, char playerSymbol) {
         int centerColumn = COLUMNS / 2; // Columna 3 en un tablero 7x6
         int points = 0;
 
