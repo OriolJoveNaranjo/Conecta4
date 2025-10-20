@@ -39,7 +39,7 @@ public class Minimax {
         int bestValue = Integer.MIN_VALUE;
         for (int column : validMoves) {
             Board simulated = board.copy();
-            GameRules.applyMove(simulated, column, player);
+            GameRules.doMove(simulated, column, player);
             int value = minimax(simulated, depth - 1, false, player, player.getOpponent());
             if (value > bestValue) {
                 bestValue = value;
@@ -70,7 +70,7 @@ public class Minimax {
         int bestValue = maximizing ? Integer.MIN_VALUE : Integer.MAX_VALUE;
         for (int column : validMoves) {
             Board simulated = board.copy();
-            GameRules.applyMove(simulated, column, currentPlayer);
+            GameRules.doMove(simulated, column, currentPlayer);
             int value = minimax(simulated, depth - 1, !maximizing, maximizingPlayer, currentPlayer.getOpponent());
             if (maximizing) {
                 bestValue = Math.max(bestValue, value);
