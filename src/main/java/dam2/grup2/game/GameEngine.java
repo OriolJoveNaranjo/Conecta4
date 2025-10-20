@@ -12,8 +12,8 @@ import java.util.List;
  */
 public class GameEngine {
     private final Board board = new Board();
-    private final Usuari user1;
-    private final Usuari user2;
+    private final User user1;
+    private final User user2;
     private final Score scoreHeuristic = new Score();
 
     /**
@@ -22,7 +22,7 @@ public class GameEngine {
      * @param user1 Primer jugador
      * @param user2 Segundo jugador
      */
-    public GameEngine(Usuari user1, Usuari user2) {
+    public GameEngine(User user1, User user2) {
         this.user1 = user1;
         this.user2 = user2;
         // Asignamos oponentes en la entidad Player
@@ -34,8 +34,8 @@ public class GameEngine {
      * Inicia la partida por consola y gestiona turnos, condiciones de victoria y empate.
      */
     public void iniciarPartida() {
-        Usuari turnoActual = user1;
-        Usuari turnoRival  = user2;
+        User turnoActual = user1;
+        User turnoRival  = user2;
 
         while (true) {
             board.printBoard();
@@ -69,7 +69,7 @@ public class GameEngine {
             }
 
             // Intercambiamos turnos
-            Usuari tmp = turnoActual;
+            User tmp = turnoActual;
             turnoActual = turnoRival;
             turnoRival = tmp;
         }
