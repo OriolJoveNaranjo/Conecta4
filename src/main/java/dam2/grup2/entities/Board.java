@@ -100,15 +100,28 @@ public class Board {
     /**
      * Imprime el tablero en consola (para depuración).
      */
-    public void printBoard() {
-        for (int row = ROWS - 1; row >= 0; row--) {
-            for (int col = 0; col < COLUMNS; col++) {
-                Token token = getCell(row, col).getToken();
-                char symbol = (token != null) ? token.getOwner().getSymbol() : '.';
-                System.out.print(symbol + " ");
+        public void printBoard() {
+            // 1. Imprimir índices de columna
+            System.out.print("   ");
+            for (int c = 0; c < COLUMNS; c++) {
+                System.out.print(c + " ");
             }
             System.out.println();
+
+            // 2. Imprimir cada fila con su número
+            for (int row = ROWS - 1; row >= 0; row--) {
+                // número de fila
+                System.out.print(row + " |");
+
+                // contenido de la fila
+                for (int col = 0; col < COLUMNS; col++) {
+                    Token token = getCell(row, col).getToken();
+                    char symbol = (token != null) ? token.getOwner().getSymbol() : '.';
+                    System.out.print(symbol + " ");
+                }
+                System.out.println();
+            }
         }
-    }
+
 }
 
