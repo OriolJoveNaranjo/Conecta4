@@ -60,12 +60,6 @@ public class GameRules {
         }
     }
     
-    public static void doMove (Board board, int column, Player player){
-        if (isValidMove(board, column) == true){
-            applyMove(board,column,player);
-        }
-    }
-    
     /**
     * Comprueba si el jugador tiene 4 fichas en línea.
     *

@@ -67,8 +67,5 @@ public class GameRulesTest {
         assertFalse(GameRules.isValidMove(board, 0));
     }
     
-    @Test
-    void checkWin(Board board, Token token) {
-        
-    }
+    
 }
