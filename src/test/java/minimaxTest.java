@@ -84,20 +84,4 @@ public class minimaxTest {
             Move move = minimax.getBestMove(board, 3, playerX);
             assertNotEquals(0, move.getColumn(), "No debe elegir columna llena");
         }
-            private void printTestHeader(String testName) {
-        System.out.println("\n=== " + testName + " ===");
-    }
-
-    private void printBoardWithMove(Board board, Move move, Player player) {
-        System.out.println("Tablero antes del movimiento:");
-        board.printBoard();
-        if (move != null) {
-            System.out.println("IA elige columna: " + move.getColumn());
-            board.placeDisc(move.getColumn(), player);
-            System.out.println("Tablero después del movimiento:");
-            board.printBoard();
-        } else {
-            System.out.println("No hay movimiento válido disponible.");
-        }
-    }
 }
