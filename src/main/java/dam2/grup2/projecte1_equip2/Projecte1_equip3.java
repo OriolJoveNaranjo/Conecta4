@@ -14,6 +14,9 @@ import dam2.grup2.game.GameEngine;
 import dam2.grup2.game.Usuari;
 import java.util.Scanner;
 
+import dam2.grup2.entities.Board;
+import dam2.grup2.entities.Node;
+import dam2.grup2.logic.TreeBuilder;
 
 /**
  *
