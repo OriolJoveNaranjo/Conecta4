@@ -59,6 +59,7 @@ public class GameRules {
             }
         }
     }
+    
     /**
     * Comprueba si el jugador tiene 4 fichas en línea.
     *
@@ -124,7 +125,7 @@ public class GameRules {
     * @param owner símbolo del jugador (char)
     * @return true si la celda tiene un token del jugador
     */
-   private static boolean match(Cell[][] cells, int row, int col, char owner) {
+   public static boolean match(Cell[][] cells, int row, int col, char owner) {
        // Obtenemos el token de la celda
        Token t = cells[row][col].getToken();
 
