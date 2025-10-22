@@ -5,21 +5,17 @@ import dam2.grup2.entities.Player;
 import dam2.grup2.entities.Move;
 import dam2.grup2.logic.Minimax;
 import dam2.grup2.logic.Score;
+import dam2.grup2.logic.GameRules;
 
 import java.util.List;
 import java.util.Scanner;
 
-
-/**
- *
- * @author panie
- */
 /**
  * Representa a un jugador real o IA en la partida de Conecta 4.
  * Permite elegir un movimiento ya sea leyendo del teclado o usando Minimax.
  */
 public class User {
-    
+
     private final String name;
     private final Player player;
     private final boolean ai;
@@ -33,7 +29,7 @@ public class User {
      * @param name   Nombre del usuario
      * @param player Entidad Player asociada
      */
-    public User (String name, Player player) {
+    public User(String name, Player player) {
         this.name = name;
         this.player = player;
         this.ai = false;
@@ -49,7 +45,7 @@ public class User {
      * @param score   Heurística Score para evaluar tableros
      * @param aiDepth Profundidad máxima de búsqueda
      */
-    public User (String name, Player player, Score score, int aiDepth) {
+    public User(String name, Player player, Score score, int aiDepth) {
         this.name = name;
         this.player = player;
         this.ai = true;
@@ -59,25 +55,52 @@ public class User {
 
     /**
      * Pide y devuelve la columna donde el usuario (humano o IA) quiere colocar ficha.
+     * Para jugadores humanos, valida la entrada y repite hasta que sea válida.
      *
      * @param board Estado actual del tablero
      * @return índice de columna válido [0..6]
      */
     public int chooseColumn(Board board) {
+        // Si es IA, delega en Minimax
         if (ai) {
             Move move = minimax.getBestMove(board, aiDepth, player);
             System.out.printf("IA %s elige columna %d%n", name, move.getColumn());
             return move.getColumn();
         }
 
-        List<Integer> valid = dam2.grup2.logic.GameRules.getValidMoves(board);
-        int col;
-        do {
-            System.out.printf("%s (%c), elige columna %s: ",
-                name, player.getSymbol(), valid);
-            col = scanner.nextInt();
-        } while (!valid.contains(col));
-        return col;
+        // Si es jugador humano, pedimos entrada y validamos
+        List<Integer> validMoves = GameRules.getValidMoves(board);
+
+        while (true) {
+            System.out.printf("%s (%c), elige una columna %s: ",
+                    name, player.getSymbol(), validMoves);
+
+            String input = scanner.nextLine().trim();
+
+            // Validar entrada vacía
+            if (input.isEmpty()) {
+                System.out.println("⚠️  Entrada vacía. Introduce un número.");
+                continue;
+            }
+
+            // Intentar convertir a número
+            int col;
+            try {
+                col = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("⚠️  Entrada no válida. Introduce un número entero.");
+                continue;
+            }
+
+            // Validar si la columna está dentro de las jugadas válidas
+            if (!validMoves.contains(col)) {
+                System.out.printf("⚠️  Columna inválida o llena. Elige una de: %s%n", validMoves);
+                continue;
+            }
+
+            // Todo correcto → devolvemos la columna
+            return col;
+        }
     }
 
     public String getName() {
@@ -90,5 +113,5 @@ public class User {
 
     public boolean isAI() {
         return ai;
-    }  
+    }
 }
