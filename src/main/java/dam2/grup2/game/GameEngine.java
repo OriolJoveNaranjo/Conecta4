@@ -1,10 +1,7 @@
 package dam2.grup2.game;
 
 import dam2.grup2.entities.Board;
-import dam2.grup2.game.User;
 import dam2.grup2.logic.GameRules;
-import dam2.grup2.logic.Score;
-
 import java.util.List;
 
 /**
@@ -15,8 +12,7 @@ public class GameEngine {
     private final Board board = new Board();
     private final User player1;
     private final User player2;
-    private final Score scoreEvaluator = new Score();
-
+    
     /**
      * Construye el gestor de partida y enlaza los jugadores entre sí.
      *
@@ -50,14 +46,6 @@ public class GameEngine {
             if (GameRules.hasWon(board, currentTurn.getPlayer())) {
                 board.printBoard();
                 System.out.printf("¡%s gana la partida!%n", currentTurn.getName());
-                break;
-            }
-
-            // Comprobamos si el rival ganó con su última ficha (amenaza retrospectiva)
-            int evalOpponent = scoreEvaluator.score(board, waitingTurn.getPlayer());
-            if (evalOpponent >= 10000) {
-                board.printBoard();
-                System.out.printf("¡%s gana la partida!%n", waitingTurn.getName());
                 break;
             }
 
