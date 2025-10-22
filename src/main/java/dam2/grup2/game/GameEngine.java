@@ -1,6 +1,7 @@
 package dam2.grup2.game;
 
 import dam2.grup2.entities.Board;
+import dam2.grup2.game.User;
 import dam2.grup2.logic.GameRules;
 import dam2.grup2.logic.Score;
 
@@ -8,70 +9,70 @@ import java.util.List;
 
 /**
  * Controla el bucle de juego de una partida de Conecta 4
- * alternando turnos entre dos instancias de Usuario.
+ * alternando turnos entre dos instancias de User.
  */
 public class GameEngine {
     private final Board board = new Board();
-    private final Usuari user1;
-    private final Usuari user2;
-    private final Score scoreHeuristic = new Score();
+    private final User player1;
+    private final User player2;
+    private final Score scoreEvaluator = new Score();
 
     /**
      * Construye el gestor de partida y enlaza los jugadores entre sí.
      *
-     * @param user1 Primer jugador
-     * @param user2 Segundo jugador
+     * @param player1 Primer jugador
+     * @param player2 Segundo jugador
      */
-    public GameEngine(Usuari user1, Usuari user2) {
-        this.user1 = user1;
-        this.user2 = user2;
+    public GameEngine(User player1, User player2) {
+        this.player1 = player1;
+        this.player2 = player2;
         // Asignamos oponentes en la entidad Player
-        user1.getPlayer().setOpponent(user2.getPlayer());
-        user2.getPlayer().setOpponent(user1.getPlayer());
+        player1.getPlayer().setOpponent(player2.getPlayer());
+        player2.getPlayer().setOpponent(player1.getPlayer());
     }
 
     /**
      * Inicia la partida por consola y gestiona turnos, condiciones de victoria y empate.
      */
-    public void iniciarPartida() {
-        Usuari turnoActual = user1;
-        Usuari turnoRival  = user2;
+    public void startGame() {
+        User currentTurn = player1;
+        User waitingTurn = player2;
 
         while (true) {
             board.printBoard();
             System.out.printf("Turno de %s (%c)%n",
-                turnoActual.getName(), turnoActual.getPlayer().getSymbol());
+                currentTurn.getName(), currentTurn.getPlayer().getSymbol());
 
-            int columna = turnoActual.chooseColumn(board);
-            board.placeDisc(columna, turnoActual.getPlayer());
+            int column = currentTurn.chooseColumn(board);
+            board.placeDisc(column, currentTurn.getPlayer());
 
-            // Evaluamos si alguien ha ganado
-            int eval = scoreHeuristic.score(board, turnoActual.getPlayer());
-            if (eval >= 10000) {
+            // Evaluamos si el jugador actual ha ganado con esta jugada
+            if (GameRules.hasWon(board, currentTurn.getPlayer())) {
                 board.printBoard();
-                System.out.printf("¡%s gana la partida!%n", turnoActual.getName());
+                System.out.printf("¡%s gana la partida!%n", currentTurn.getName());
                 break;
             }
+
             // Comprobamos si el rival ganó con su última ficha (amenaza retrospectiva)
-            int evalRival = scoreHeuristic.score(board, turnoRival.getPlayer());
-            if (evalRival >= 10000) {
+            int evalOpponent = scoreEvaluator.score(board, waitingTurn.getPlayer());
+            if (evalOpponent >= 10000) {
                 board.printBoard();
-                System.out.printf("¡%s gana la partida!%n", turnoRival.getName());
+                System.out.printf("¡%s gana la partida!%n", waitingTurn.getName());
                 break;
             }
 
             // Empate: sin movimientos disponibles
-            List<Integer> valid = GameRules.getValidMoves(board);
-            if (valid.isEmpty()) {
+            List<Integer> validMoves = GameRules.getValidMoves(board);
+            if (validMoves.isEmpty()) {
                 board.printBoard();
                 System.out.println("La partida ha terminado en empate.");
                 break;
             }
 
             // Intercambiamos turnos
-            Usuari tmp = turnoActual;
-            turnoActual = turnoRival;
-            turnoRival = tmp;
+            User temp = currentTurn;
+            currentTurn = waitingTurn;
+            waitingTurn = temp;
         }
     }
 }

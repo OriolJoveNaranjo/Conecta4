@@ -191,5 +191,41 @@ public class GameRules {
         Token t2 = new Token(player2);
         return GameRules.checkWin(board, t1) || GameRules.checkWin(board, t2) || GameRules.isBoardFull(board);
     }
+    
+        public static boolean hasWon(Board board, Player player) {
+        char symbol = player.getSymbol();
+        for (int r = 0; r < Board.ROWS; r++) {
+            for (int c = 0; c < Board.COLUMNS; c++) {
+                // Horizontal
+                if (c + 3 < Board.COLUMNS &&
+                    board.getCell(r, c).hasSymbol(symbol) &&
+                    board.getCell(r, c + 1).hasSymbol(symbol) &&
+                    board.getCell(r, c + 2).hasSymbol(symbol) &&
+                    board.getCell(r, c + 3).hasSymbol(symbol)) return true;
+
+                // Vertical
+                if (r + 3 < Board.ROWS &&
+                    board.getCell(r, c).hasSymbol(symbol) &&
+                    board.getCell(r + 1, c).hasSymbol(symbol) &&
+                    board.getCell(r + 2, c).hasSymbol(symbol) &&
+                    board.getCell(r + 3, c).hasSymbol(symbol)) return true;
+
+                // Diagonal ↘
+                if (r + 3 < Board.ROWS && c + 3 < Board.COLUMNS &&
+                    board.getCell(r, c).hasSymbol(symbol) &&
+                    board.getCell(r + 1, c + 1).hasSymbol(symbol) &&
+                    board.getCell(r + 2, c + 2).hasSymbol(symbol) &&
+                    board.getCell(r + 3, c + 3).hasSymbol(symbol)) return true;
+
+                // Diagonal ↙
+                if (r - 3 >= 0 && c + 3 < Board.COLUMNS &&
+                    board.getCell(r, c).hasSymbol(symbol) &&
+                    board.getCell(r - 1, c + 1).hasSymbol(symbol) &&
+                    board.getCell(r - 2, c + 2).hasSymbol(symbol) &&
+                    board.getCell(r - 3, c + 3).hasSymbol(symbol)) return true;
+            }
+        }
+        return false;
+    }
 }
 
