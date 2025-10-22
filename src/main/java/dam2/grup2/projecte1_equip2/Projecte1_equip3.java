@@ -21,38 +21,58 @@ public class Projecte1_equip3 {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        boolean play = true;
+        boolean jugar = true;
 
-        System.out.println("Bienvenido a Conecta 4");
-       while (play) {
-            System.out.println("\nSelecciona modo de juego:");
-            System.out.println("1. Humano vs Humano");
-            System.out.println("2. Humano vs IA");
-            System.out.print("Elige opción (1 o 2): ");
+        System.out.println("Benvingut al joc del **Connecta 4**!");
+        System.out.println("Regles del joc:");
+        System.out.println("- Dos jugadors (tu i un altre jugador / tu i la IA) col·loqueu fitxes per torns en un tauler de 7 columnes i 6 files.");
+        System.out.println("- L'objectiu és connectar quatre fitxes del teu color en línia (horitzontal, vertical o diagonal).");
+        System.out.println("- El joc acaba quan un jugador connecta 4 fitxes o el tauler està ple (empat).");
 
-            int opcion = scanner.nextInt();
-            scanner.nextLine(); // Consumir salto de línea
+        while (jugar) {
+            System.out.println("\nComença la partida!\n");
+            System.out.println("Bienvenido a Conecta 4");
 
-            User jugador1 = crearJugador(scanner, "Jugador 1", 'X');
-            User jugador2;
-
-            if (opcion == 2) {
-                // Modo Humano vs IA
-                jugador2 = crearIA("Computadora", 'O', 4);
-            } else {
-                // Modo Humano vs Humano
-                jugador2 = crearJugador(scanner, "Jugador 2", 'O');
+            // Selección de modo de juego con validación
+            int option = 0;
+            while (option != 1 && option != 2) {
+                System.out.println("Selecciona modo de juego:");
+                System.out.println("1. Humano vs Humano");
+                System.out.println("2. Humano vs IA");
+                System.out.print("Elige opción (1 o 2): ");
+                String input = scanner.nextLine().trim();
+                try {
+                    option = Integer.parseInt(input);
+                    if (option != 1 && option != 2) {
+                        System.out.println("⚠️ Opción inválida. Debes elegir 1 o 2.");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("⚠️ Entrada no válida. Introduce un número (1 o 2).");
+                }
             }
 
-            // Crear y ejecutar partida
-            GameEngine partida = new GameEngine(jugador1, jugador2);
-            partida.startGame();
+            // Crear jugador 1 con validación de nombre
+            User player1 = createPlayer(scanner, "Jugador 1", 'X');
+            User player2;
 
-            // Preguntar si desea jugar otra vez
+            if (option == 2) {
+                // Modo Humano vs IA
+                int difficulty = selectAIDifficulty(scanner);
+                player2 = createAI("Computadora", 'O', difficulty);
+            } else {
+                // Modo Humano vs Humano
+                player2 = createPlayer(scanner, "Jugador 2", 'O');
+            }
+
+            // Crear el motor de juego y empezar la partida
+            GameEngine game = new GameEngine(player1, player2);
+            game.startGame();
+
+            // Preguntar si desea jugar otra partida
             System.out.print("\n¿Deseas jugar otra partida? (s/n): ");
             String respuesta = scanner.nextLine().trim().toLowerCase();
             if (!respuesta.equals("s") && !respuesta.equals("si")) {
-                play = false;
+                jugar = false;
                 System.out.println("¡Gracias por jugar! Hasta la próxima.");
             }
         }
@@ -60,16 +80,41 @@ public class Projecte1_equip3 {
         scanner.close();
     }
 
-    private static User crearJugador(Scanner scanner, String etiqueta, char simbolo) {
-        System.out.printf("%s - introduce tu nombre: ", etiqueta);
-        String nombre = scanner.nextLine();
-        Player player = new Player(nombre, simbolo);
-        return new User(nombre, player);
+    private static User createPlayer(Scanner scanner, String label, char symbol) {
+        String name = "";
+        while (name.isEmpty()) {
+            System.out.printf("%s - introduce tu nombre: ", label);
+            name = scanner.nextLine().trim();
+            if (name.isEmpty()) {
+                System.out.println("⚠️ Nombre no puede estar vacío. Inténtalo de nuevo.");
+            }
+        }
+        Player player = new Player(name, symbol);
+        return new User(name, player);
     }
 
-    private static User crearIA(String nombre, char simbolo, int profundidad) {
-        Player iaPlayer = new Player(nombre, simbolo);
-        Score heuristica = new Score();
-        return new User(nombre, iaPlayer, heuristica, profundidad);
+    private static User createAI(String name, char symbol, int depth) {
+        Player aiPlayer = new Player(name, symbol);
+        Score heuristic = new Score();
+        return new User(name, aiPlayer, heuristic, depth);
+    }
+
+    private static int selectAIDifficulty(Scanner scanner) {
+        int difficulty = 0;
+        while (difficulty < 1 || difficulty > 5) {
+            System.out.print("Elige dificultad de la IA (1-5, donde 5 es más difícil): ");
+            String input = scanner.nextLine().trim();
+            try {
+                difficulty = Integer.parseInt(input);
+                if (difficulty < 1 || difficulty > 5) {
+                    System.out.println("⚠️ Número fuera de rango. Introduce un valor entre 1 y 5.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("⚠️ Entrada no válida. Introduce un número entero entre 1 y 5.");
+            }
+        }
+        return difficulty;
     }
 }
+
+    
