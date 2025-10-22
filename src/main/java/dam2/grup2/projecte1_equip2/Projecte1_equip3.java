@@ -21,6 +21,12 @@ public class Projecte1_equip3 {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        System.out.println("Benvingut al joc del **Connecta 4**!");
+        System.out.println("Regles del joc:");
+        System.out.println("- Dos jugadors (tu i un altre jugador / tu i la IA) col·loqueu fitxes per torns en un tauler de 7 columnes i 6 files.");
+        System.out.println("- L'objectiu és connectar quatre fitxes del teu color en línia (horitzontal, vertical o diagonal).");
+        System.out.println("- El joc acaba quan un jugador connecta 4 fitxes o el tauler està ple (empat).");
+        System.out.println("Comença la partida!\n");
 
         System.out.println("Bienvenido a Conecta 4");
 
