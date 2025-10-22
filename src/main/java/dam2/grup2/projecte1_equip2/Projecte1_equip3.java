@@ -118,11 +118,11 @@ public class Projecte1_equip3 {
             String input = scanner.nextLine().trim();
             try {
                 difficulty = Integer.parseInt(input);
-                if (difficulty < 1 || difficulty > 10) {
-                    System.out.println("⚠️ Número fuera de rango. Introduce un valor entre 1 y 10.");
+                if (difficulty < 1 || difficulty > 5) {
+                    System.out.println("⚠️ Número fuera de rango. Introduce un valor entre 1 y 5.");
                 }
             } catch (NumberFormatException e) {
-                System.out.println("⚠️ Entrada no válida. Introduce un número entero entre 1 y 10.");
+                System.out.println("⚠️ Entrada no válida. Introduce un número entero entre 1 y 5.");
             }
         }
         return difficulty;
