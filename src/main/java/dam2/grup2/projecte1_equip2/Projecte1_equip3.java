@@ -28,6 +28,7 @@ public class Projecte1_equip3 {
      */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+
         boolean jugar = true;
 
         // Mostrar reglas iniciales
@@ -42,22 +43,21 @@ public class Projecte1_equip3 {
         while (jugar) {
             System.out.println("\nComença la partida!\n");
             System.out.println("Bienvenido a Conecta 4");
+        System.out.println("Comença la partida!\n");
+        System.out.println("Bienvenido a Conecta 4");
 
-            // Selección de modo de juego con validación
-            int option = 0;
-            while (option != 1 && option != 2) {
-                System.out.println("Selecciona modo de juego:");
-                System.out.println("1. Humano vs Humano");
-                System.out.println("2. Humano vs IA");
-                System.out.print("Elige opción (1 o 2): ");
-                String input = scanner.nextLine().trim();
-                try {
-                    option = Integer.parseInt(input);
-                    if (option != 1 && option != 2) {
-                        System.out.println("⚠️ Opción inválida. Debes elegir 1 o 2.");
-                    }
-                } catch (NumberFormatException e) {
-                    System.out.println("⚠️ Entrada no válida. Introduce un número (1 o 2).");
+        // Selección de modo de juego con validación
+        int option = 0;
+        while (option != 1 && option != 2) {
+            System.out.println("Selecciona modo de juego:");
+            System.out.println("1. Humano vs Humano");
+            System.out.println("2. Humano vs IA");
+            System.out.print("Elige opción (1 o 2): ");
+            String input = scanner.nextLine().trim();
+            try {
+                option = Integer.parseInt(input);
+                if (option != 1 && option != 2) {
+                    System.out.println("⚠️ Opción inválida. Debes elegir 1 o 2.");
                 }
             }
 
@@ -84,8 +84,28 @@ public class Projecte1_equip3 {
             if (!respuesta.equals("s") && !respuesta.equals("si")) {
                 jugar = false;
                 System.out.println("¡Gracias por jugar! Hasta la próxima.");
+
+            } catch (NumberFormatException e) {
+                System.out.println("⚠️ Entrada no válida. Introduce un número (1 o 2).");
             }
         }
+
+        // Crear jugador 1 con validación de nombre
+        User player1 = createPlayer(scanner, "Jugador 1", 'X');
+        User player2;
+
+        if (option == 2) {
+            // Modo Humano vs IA
+            int difficulty = selectAIDifficulty(scanner);
+            player2 = createAI("Computadora", 'O', difficulty);
+        } else {
+            // Modo Humano vs Humano
+            player2 = createPlayer(scanner, "Jugador 2", 'O');
+        }
+
+        // Crear el motor de juego y empezar la partida
+        GameEngine game = new GameEngine(player1, player2);
+        game.startGame();
 
         scanner.close();
     }
@@ -94,7 +114,7 @@ public class Projecte1_equip3 {
      * Crea un jugador humano solicitando su nombre por consola.
      * <p>
      * Valida que el nombre introducido no esté vacío.
-     *
+     * Valida que el nombre no esté vacío.     *
      * @param scanner Scanner para lectura de consola
      * @param label Etiqueta para mostrar en la consola (ej: "Jugador 1")
      * @param symbol Símbolo que representa al jugador ('X' o 'O')
@@ -115,6 +135,7 @@ public class Projecte1_equip3 {
 
     /**
      * Crea un jugador IA con heurística y profundidad de búsqueda.
+     * Crea un jugador IA con una heurística y profundidad de búsqueda.
      *
      * @param name Nombre de la IA
      * @param symbol Símbolo que representa a la IA ('X' o 'O')
@@ -128,10 +149,13 @@ public class Projecte1_equip3 {
     }
 
     /**
+
      * Permite al usuario seleccionar la dificultad de la IA.
      * <p>
      * La dificultad afecta la profundidad de búsqueda del algoritmo
      * Minimax. El valor debe estar entre 1 y 5.
+     * Permite al usuario seleccionar la dificultad de la IA (aiDepth).
+     * La IA pensará más turnos adelante cuanto mayor sea la dificultad.
      *
      * @param scanner Scanner para lectura de consola
      * @return Profundidad de búsqueda elegida
