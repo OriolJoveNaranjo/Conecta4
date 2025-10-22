@@ -21,29 +21,41 @@ public class Projecte1_equip3 {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        boolean play = true;
 
         System.out.println("Bienvenido a Conecta 4");
-        System.out.println("Selecciona modo de juego:");
-        System.out.println("1. Humano vs Humano");
-        System.out.println("2. Humano vs IA");
-        System.out.print("Elige opción (1 o 2): ");
+       while (play) {
+            System.out.println("\nSelecciona modo de juego:");
+            System.out.println("1. Humano vs Humano");
+            System.out.println("2. Humano vs IA");
+            System.out.print("Elige opción (1 o 2): ");
 
-        int opcion = scanner.nextInt();
-        scanner.nextLine(); // Consumir salto de línea
+            int opcion = scanner.nextInt();
+            scanner.nextLine(); // Consumir salto de línea
 
-        User jugador1 = crearJugador(scanner, "Jugador 1", 'X');
-        User jugador2;
+            User jugador1 = crearJugador(scanner, "Jugador 1", 'X');
+            User jugador2;
 
-        if (opcion == 2) {
-            // Modo Humano vs IA
-            jugador2 = crearIA("Computadora", 'O', 4);
-        } else {
-            // Modo Humano vs Humano
-            jugador2 = crearJugador(scanner, "Jugador 2", 'O');
+            if (opcion == 2) {
+                // Modo Humano vs IA
+                jugador2 = crearIA("Computadora", 'O', 4);
+            } else {
+                // Modo Humano vs Humano
+                jugador2 = crearJugador(scanner, "Jugador 2", 'O');
+            }
+
+            // Crear y ejecutar partida
+            GameEngine partida = new GameEngine(jugador1, jugador2);
+            partida.startGame();
+
+            // Preguntar si desea jugar otra vez
+            System.out.print("\n¿Deseas jugar otra partida? (s/n): ");
+            String respuesta = scanner.nextLine().trim().toLowerCase();
+            if (!respuesta.equals("s") && !respuesta.equals("si")) {
+                play = false;
+                System.out.println("¡Gracias por jugar! Hasta la próxima.");
+            }
         }
-
-        GameEngine partida = new GameEngine(jugador1, jugador2);
-        partida.startGame();
 
         scanner.close();
     }
