@@ -23,41 +23,104 @@ public class Projecte1_equip3 {
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("Bienvenido a Conecta 4");
-        System.out.println("Selecciona modo de juego:");
-        System.out.println("1. Humano vs Humano");
-        System.out.println("2. Humano vs IA");
-        System.out.print("Elige opción (1 o 2): ");
 
-        int opcion = scanner.nextInt();
-        scanner.nextLine(); // Consumir salto de línea
-
-        User jugador1 = crearJugador(scanner, "Jugador 1", 'X');
-        User jugador2;
-
-        if (opcion == 2) {
-            // Modo Humano vs IA
-            jugador2 = crearIA("Computadora", 'O', 4);
-        } else {
-            // Modo Humano vs Humano
-            jugador2 = crearJugador(scanner, "Jugador 2", 'O');
+        // Selección de modo de juego con validación
+        int option = 0;
+        while (option != 1 && option != 2) {
+            System.out.println("Selecciona modo de juego:");
+            System.out.println("1. Humano vs Humano");
+            System.out.println("2. Humano vs IA");
+            System.out.print("Elige opción (1 o 2): ");
+            String input = scanner.nextLine().trim();
+            try {
+                option = Integer.parseInt(input);
+                if (option != 1 && option != 2) {
+                    System.out.println("⚠️ Opción inválida. Debes elegir 1 o 2.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("⚠️ Entrada no válida. Introduce un número (1 o 2).");
+            }
         }
 
-        GameEngine partida = new GameEngine(jugador1, jugador2);
-        partida.startGame();
+        // Crear jugador 1 con validación de nombre
+        User player1 = createPlayer(scanner, "Jugador 1", 'X');
+        User player2;
+
+        if (option == 2) {
+            // Modo Humano vs IA
+            int difficulty = selectAIDifficulty(scanner);
+            player2 = createAI("Computadora", 'O', difficulty);
+        } else {
+            // Modo Humano vs Humano
+            player2 = createPlayer(scanner, "Jugador 2", 'O');
+        }
+
+        // Crear el motor de juego y empezar la partida
+        GameEngine game = new GameEngine(player1, player2);
+        game.startGame();
 
         scanner.close();
     }
 
-    private static User crearJugador(Scanner scanner, String etiqueta, char simbolo) {
-        System.out.printf("%s - introduce tu nombre: ", etiqueta);
-        String nombre = scanner.nextLine();
-        Player player = new Player(nombre, simbolo);
-        return new User(nombre, player);
+    /**
+     * Crea un jugador humano solicitando su nombre por consola.
+     * Valida que el nombre no esté vacío.
+     *
+     * @param scanner Scanner para lectura de consola
+     * @param label Etiqueta para mostrar en la consola (ej: "Jugador 1")
+     * @param symbol Símbolo que representa al jugador ('X' o 'O')
+     * @return Objeto User representando al jugador humano
+     */
+    private static User createPlayer(Scanner scanner, String label, char symbol) {
+        String name = "";
+        while (name.isEmpty()) {
+            System.out.printf("%s - introduce tu nombre: ", label);
+            name = scanner.nextLine().trim();
+            if (name.isEmpty()) {
+                System.out.println("⚠️ Nombre no puede estar vacío. Inténtalo de nuevo.");
+            }
+        }
+        Player player = new Player(name, symbol);
+        return new User(name, player);
     }
 
-    private static User crearIA(String nombre, char simbolo, int profundidad) {
-        Player iaPlayer = new Player(nombre, simbolo);
-        Score heuristica = new Score();
-        return new User(nombre, iaPlayer, heuristica, profundidad);
+    /**
+     * Crea un jugador IA con una heurística y profundidad de búsqueda.
+     *
+     * @param name Nombre de la IA
+     * @param symbol Símbolo que representa a la IA ('X' o 'O')
+     * @param depth Profundidad máxima de búsqueda del Minimax
+     * @return Objeto User representando al jugador IA
+     */
+    private static User createAI(String name, char symbol, int depth) {
+        Player aiPlayer = new Player(name, symbol);
+        Score heuristic = new Score();
+        return new User(name, aiPlayer, heuristic, depth);
+    }
+
+    /**
+     * Permite al usuario seleccionar la dificultad de la IA (aiDepth).
+     * La IA pensará más turnos adelante cuanto mayor sea la dificultad.
+     *
+     * @param scanner Scanner para lectura de consola
+     * @return Profundidad de búsqueda elegida
+     */
+    private static int selectAIDifficulty(Scanner scanner) {
+        int difficulty = 0;
+        while (difficulty < 1 || difficulty > 5) {
+            System.out.print("Elige dificultad de la IA (1-5, donde 5 es más difícil): ");
+            String input = scanner.nextLine().trim();
+            try {
+                difficulty = Integer.parseInt(input);
+                if (difficulty < 1 || difficulty > 10) {
+                    System.out.println("⚠️ Número fuera de rango. Introduce un valor entre 1 y 10.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("⚠️ Entrada no válida. Introduce un número entero entre 1 y 10.");
+            }
+        }
+        return difficulty;
     }
 }
+
+    
