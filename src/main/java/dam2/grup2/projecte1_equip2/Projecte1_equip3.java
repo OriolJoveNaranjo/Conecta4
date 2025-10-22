@@ -46,7 +46,7 @@ public class Projecte1_equip3 {
         }
 
         GameEngine partida = new GameEngine(jugador1, jugador2);
-        partida.iniciarPartida();
+        partida.startGame();
 
         scanner.close();
     }
