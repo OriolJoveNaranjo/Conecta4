@@ -37,6 +37,16 @@ public class Move {
         this.row = row;
         this.player = player;
     }
+    
+     /**
+     * Crea una jugada completa (columna, fila y jugador).
+     * @param column columna donde se coloca la ficha (0–6)
+     */
+    public Move(int column) {
+        this.column = column;
+        this.row = -1; // aún no calculado
+        this.player = null; // aún no asignado
+    }
 
     /**
      * Crea una jugada sin especificar la fila (útil antes de aplicar la jugada en el tablero).
