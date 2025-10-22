@@ -65,4 +65,16 @@ public class Cell {
     public boolean isEmpty() {
         return token == null;
     }
+    
+    /**
+     * Comprueba si este jugador tiene un token con el símbolo indicado.
+     *
+     * @param symbol Símbolo a comprobar (por ejemplo 'X' o 'O')
+     * @return true si el jugador tiene un token y su propietario tiene el símbolo indicado,
+     *         false si el token es null o el símbolo no coincide
+     */
+    public boolean hasSymbol(char symbol) {
+        Token token = getToken();
+        return token != null && token.getOwner().getSymbol() == symbol;
+    }   
 }

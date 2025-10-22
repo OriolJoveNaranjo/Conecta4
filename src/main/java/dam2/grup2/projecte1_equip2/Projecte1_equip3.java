@@ -9,7 +9,7 @@ package dam2.grup2.projecte1_equip2;
 import dam2.grup2.entities.Player;
 import dam2.grup2.logic.Score;
 import dam2.grup2.game.GameEngine;
-import dam2.grup2.game.Usuari;
+import dam2.grup2.game.User;
 import java.util.Scanner;
 
 
@@ -31,8 +31,8 @@ public class Projecte1_equip3 {
         int opcion = scanner.nextInt();
         scanner.nextLine(); // Consumir salto de línea
 
-        Usuari jugador1 = crearJugador(scanner, "Jugador 1", 'X');
-        Usuari jugador2;
+        User jugador1 = crearJugador(scanner, "Jugador 1", 'X');
+        User jugador2;
 
         if (opcion == 2) {
             // Modo Humano vs IA
@@ -43,21 +43,21 @@ public class Projecte1_equip3 {
         }
 
         GameEngine partida = new GameEngine(jugador1, jugador2);
-        partida.iniciarPartida();
+        partida.startGame();
 
         scanner.close();
     }
 
-    private static Usuari crearJugador(Scanner scanner, String etiqueta, char simbolo) {
+    private static User crearJugador(Scanner scanner, String etiqueta, char simbolo) {
         System.out.printf("%s - introduce tu nombre: ", etiqueta);
         String nombre = scanner.nextLine();
         Player player = new Player(nombre, simbolo);
-        return new Usuari(nombre, player);
+        return new User(nombre, player);
     }
 
-    private static Usuari crearIA(String nombre, char simbolo, int profundidad) {
+    private static User crearIA(String nombre, char simbolo, int profundidad) {
         Player iaPlayer = new Player(nombre, simbolo);
         Score heuristica = new Score();
-        return new Usuari(nombre, iaPlayer, heuristica, profundidad);
+        return new User(nombre, iaPlayer, heuristica, profundidad);
     }
 }
