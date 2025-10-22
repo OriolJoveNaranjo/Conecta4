@@ -9,6 +9,7 @@ import dam2.grup2.game.GameEngine;
 import dam2.grup2.game.User;
 import java.util.Scanner;
 
+
 /**
  * Clase principal del juego Conecta 4.
  * Controla la ejecución del juego, la creación de jugadores
