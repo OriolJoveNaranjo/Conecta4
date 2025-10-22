@@ -6,17 +6,12 @@
 * Classe principal del joc
 */
 package dam2.grup2.projecte1_equip2;
-import dam2.grup2.entities.*;
-import dam2.grup2.logic.*;
 import dam2.grup2.entities.Player;
 import dam2.grup2.logic.Score;
 import dam2.grup2.game.GameEngine;
 import dam2.grup2.game.Usuari;
 import java.util.Scanner;
 
-import dam2.grup2.entities.Board;
-import dam2.grup2.entities.Node;
-import dam2.grup2.logic.TreeBuilder;
 
 /**
  *
