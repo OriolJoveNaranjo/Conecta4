@@ -4,7 +4,6 @@
  */
 package dam2.grup2.entities;
 
-import dam2.grup2.entities.Board;
 import java.util.ArrayList;
 import java.util.List;
 /**

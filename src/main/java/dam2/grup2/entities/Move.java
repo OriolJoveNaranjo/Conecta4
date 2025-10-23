@@ -71,15 +71,6 @@ public class Move {
     public Player getPlayer() {
         return player;
     }
-
-    @Override
-    public String toString() {
-        return "Move{" +
-                "column=" + column +
-                ", row=" + row +
-                ", player=" + (player != null ? player.getSymbol() : "null") +
-                '}';
-    }
 }
 
 
