@@ -1,6 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- */
 package dam2.grup2.projecte1_equip2;
 
 import dam2.grup2.entities.Player;
@@ -9,15 +6,32 @@ import dam2.grup2.game.GameEngine;
 import dam2.grup2.game.User;
 import java.util.Scanner;
 
-
 /**
- * Clase principal del juego Conecta 4.
- * Controla la ejecución del juego, la creación de jugadores
- * y permite repetir partidas según la elección del usuario.
+ * Clase principal del juego Connecta 4.
+ * <p>
+ * Esta clase permite al usuario iniciar una partida de Connecta 4
+ * en dos modos: Humano vs Humano o Humano vs IA. Al finalizar cada
+ * partida, se ofrece la opción de jugar otra partida o salir.
+ * <p>
+ * Cada partida crea nuevos objetos de jugadores y reinicia el tablero.
+ * 
+ * @author alber
  */
 public class Projecte1_equip3 {
+
+    /**
+     * Método principal que arranca la aplicación.
+     * Gestiona la selección de modo de juego, creación de jugadores
+     * y el bucle principal de partidas.
+     *
+     * @param args Argumentos de línea de comandos (no se utilizan)
+     */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+
+        boolean jugar = true;
+
+        // Mostrar reglas iniciales
         System.out.println("Benvingut al joc del **Connecta 4**!");
         System.out.println("Regles del joc:");
         System.out.println("- Dos jugadors (tu i un altre jugador / tu i la IA) col·loqueu fitxes per torns en un tauler de 7 columnes i 6 files.");
@@ -77,6 +91,34 @@ public class Projecte1_equip3 {
                     System.out.println("⚠️ Respuesta inválida. Introduce 's' o 'n'.");
                 }
             }
+
+            // Crear jugadores
+            User player1 = createPlayer(scanner, "Jugador 1", 'X');
+            User player2;
+
+            if (option == 2) {
+                // Modo Humano vs IA
+                int difficulty = selectAIDifficulty(scanner);
+                player2 = createAI("Computadora", 'O', difficulty);
+            } else {
+                // Modo Humano vs Humano
+                player2 = createPlayer(scanner, "Jugador 2", 'O');
+            }
+
+            // Crear el motor de juego y empezar la partida
+            GameEngine game = new GameEngine(player1, player2);
+            game.startGame();
+
+            // Preguntar si desea jugar otra partida
+            System.out.print("\n¿Deseas jugar otra partida? (s/n): ");
+            String respuesta = scanner.nextLine().trim().toLowerCase();
+            if (!respuesta.equals("s") && !respuesta.equals("si")) {
+                jugar = false;
+                System.out.println("¡Gracias por jugar! Hasta la próxima.");
+
+            } catch (NumberFormatException e) {
+                System.out.println("⚠️ Entrada no válida. Introduce un número (1 o 2).");
+            }
         }
 
         System.out.println("¡Gracias por jugar a Conecta 4!");
@@ -85,8 +127,9 @@ public class Projecte1_equip3 {
 
     /**
      * Crea un jugador humano solicitando su nombre por consola.
-     * Valida que el nombre no esté vacío.
-     *
+     * <p>
+     * Valida que el nombre introducido no esté vacío.
+     * Valida que el nombre no esté vacío.     *
      * @param scanner Scanner para lectura de consola
      * @param label Etiqueta para mostrar en la consola (ej: "Jugador 1")
      * @param symbol Símbolo que representa al jugador ('X' o 'O')
@@ -106,6 +149,7 @@ public class Projecte1_equip3 {
     }
 
     /**
+     * Crea un jugador IA con heurística y profundidad de búsqueda.
      * Crea un jugador IA con una heurística y profundidad de búsqueda.
      *
      * @param name Nombre de la IA
@@ -120,6 +164,11 @@ public class Projecte1_equip3 {
     }
 
     /**
+
+     * Permite al usuario seleccionar la dificultad de la IA.
+     * <p>
+     * La dificultad afecta la profundidad de búsqueda del algoritmo
+     * Minimax. El valor debe estar entre 1 y 5.
      * Permite al usuario seleccionar la dificultad de la IA (aiDepth).
      * La IA pensará más turnos adelante cuanto mayor sea la dificultad.
      *
