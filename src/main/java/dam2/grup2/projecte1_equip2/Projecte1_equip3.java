@@ -37,27 +37,58 @@ public class Projecte1_equip3 {
         System.out.println("- Dos jugadors (tu i un altre jugador / tu i la IA) col·loqueu fitxes per torns en un tauler de 7 columnes i 6 files.");
         System.out.println("- L'objectiu és connectar quatre fitxes del teu color en línia (horitzontal, vertical o diagonal).");
         System.out.println("- El joc acaba quan un jugador connecta 4 fitxes o el tauler està ple (empat).");
-        System.out.println("");
-
-        // Bucle principal para repetir partidas
-        while (jugar) {
-            System.out.println("\nComença la partida!\n");
-            System.out.println("Bienvenido a Conecta 4");
         System.out.println("Comença la partida!\n");
+        
         System.out.println("Bienvenido a Conecta 4");
 
-        // Selección de modo de juego con validación
-        int option = 0;
-        while (option != 1 && option != 2) {
-            System.out.println("Selecciona modo de juego:");
-            System.out.println("1. Humano vs Humano");
-            System.out.println("2. Humano vs IA");
-            System.out.print("Elige opción (1 o 2): ");
-            String input = scanner.nextLine().trim();
-            try {
-                option = Integer.parseInt(input);
-                if (option != 1 && option != 2) {
-                    System.out.println("⚠️ Opción inválida. Debes elegir 1 o 2.");
+        boolean playAgain = true; // Controla si el usuario quiere jugar otra partida
+
+        while (playAgain) {
+            // Selección de modo de juego con validación
+            int option = 0;
+            while (option != 1 && option != 2) {
+                System.out.println("Selecciona modo de juego:");
+                System.out.println("1. Humano vs Humano");
+                System.out.println("2. Humano vs IA");
+                System.out.print("Elige opción (1 o 2): ");
+                String input = scanner.nextLine().trim();
+                try {
+                    option = Integer.parseInt(input);
+                    if (option != 1 && option != 2) {
+                        System.out.println("⚠️ Opción inválida. Debes elegir 1 o 2.");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("⚠️ Entrada no válida. Introduce un número (1 o 2).");
+                }
+            }
+
+            // Crear jugador 1 con validación de nombre
+            User player1 = createPlayer(scanner, "Jugador 1", 'X');
+            User player2;
+            if (option == 2) {
+                // Modo Humano vs IA
+                int difficulty = selectAIDifficulty(scanner);
+                player2 = createAI("Computadora", 'O', difficulty);
+            } else {
+                // Modo Humano vs Humano
+                player2 = createPlayer(scanner, "Jugador 2", 'O');
+            }
+
+            // Crear el motor de juego y empezar la partida
+            GameEngine game = new GameEngine(player1, player2);
+            game.startGame();
+
+            // Preguntar si quieren jugar otra vez
+            String response = "";
+            while (!response.equalsIgnoreCase("s") && !response.equalsIgnoreCase("n")) {
+                System.out.print("¿Quieres jugar otra partida? (s/n): ");
+                response = scanner.nextLine().trim();
+                if (response.equalsIgnoreCase("s")) {
+                    playAgain = true; // Repetir el bucle principal
+                } else if (response.equalsIgnoreCase("n")) {
+                    playAgain = false; // Salir del bucle
+                } else {
+                    System.out.println("⚠️ Respuesta inválida. Introduce 's' o 'n'.");
                 }
             }
 
@@ -90,24 +121,8 @@ public class Projecte1_equip3 {
             }
         }
 
-        // Crear jugador 1 con validación de nombre
-        User player1 = createPlayer(scanner, "Jugador 1", 'X');
-        User player2;
-
-        if (option == 2) {
-            // Modo Humano vs IA
-            int difficulty = selectAIDifficulty(scanner);
-            player2 = createAI("Computadora", 'O', difficulty);
-        } else {
-            // Modo Humano vs Humano
-            player2 = createPlayer(scanner, "Jugador 2", 'O');
-        }
-
-        // Crear el motor de juego y empezar la partida
-        GameEngine game = new GameEngine(player1, player2);
-        game.startGame();
-
-        scanner.close();
+        System.out.println("¡Gracias por jugar a Conecta 4!");
+        scanner.close(); // Cerrar el scanner al finalizar
     }
 
     /**
