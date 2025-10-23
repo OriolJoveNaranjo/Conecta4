@@ -82,22 +82,4 @@ public class TreeBuilder {
             }
         }
     }
-
-    /**
-     * Muestra el árbol de jugadas por consola de forma jerárquica.
-     *
-     * @param node nodo actual del árbol
-     * @param level profundidad actual (usado para indentación visual)
-     */
-    public static void showTree(Node node, int level) {
-        String indent = "  ".repeat(level);
-        System.out.println(indent + "Nivel " + level
-                + " | Jugador: " + (node.getPlayer() == 1 ? "X" : "O")
-                + " | Columna: " + node.getColumn()
-                + " | Score: " + node.getScore());
-
-        for (Node child : node.getChildren()) {
-            showTree(child, level + 1);
-        }
-    }
 }
