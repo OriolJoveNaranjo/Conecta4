@@ -91,34 +91,6 @@ public class Projecte1_equip3 {
                     System.out.println("⚠️ Respuesta inválida. Introduce 's' o 'n'.");
                 }
             }
-
-            // Crear jugadores
-            User player1 = createPlayer(scanner, "Jugador 1", 'X');
-            User player2;
-
-            if (option == 2) {
-                // Modo Humano vs IA
-                int difficulty = selectAIDifficulty(scanner);
-                player2 = createAI("Computadora", 'O', difficulty);
-            } else {
-                // Modo Humano vs Humano
-                player2 = createPlayer(scanner, "Jugador 2", 'O');
-            }
-
-            // Crear el motor de juego y empezar la partida
-            GameEngine game = new GameEngine(player1, player2);
-            game.startGame();
-
-            // Preguntar si desea jugar otra partida
-            System.out.print("\n¿Deseas jugar otra partida? (s/n): ");
-            String respuesta = scanner.nextLine().trim().toLowerCase();
-            if (!respuesta.equals("s") && !respuesta.equals("si")) {
-                jugar = false;
-                System.out.println("¡Gracias por jugar! Hasta la próxima.");
-
-            } catch (NumberFormatException e) {
-                System.out.println("⚠️ Entrada no válida. Introduce un número (1 o 2).");
-            }
         }
 
         System.out.println("¡Gracias por jugar a Conecta 4!");
