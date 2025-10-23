@@ -29,8 +29,6 @@ public class Projecte1_equip3 {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        boolean jugar = true;
-
         // Mostrar reglas iniciales
         System.out.println("Benvingut al joc del **Connecta 4**!");
         System.out.println("Regles del joc:");
